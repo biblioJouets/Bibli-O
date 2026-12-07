@@ -53,13 +53,15 @@ function Cgv() {
         <h2 id="cgv-zone">Article 3 - Zone de service</h2>
         <ul>
           <li><strong>Livraison locale en main propre :</strong> Saussan, Fabrègues, Pignan.</li>
-          <li><strong>Livraison nationale :</strong> Uniquement la France métropolitaine, y compris la Corse, via le réseau de points relais Mondial Relay. Aucune livraison n'est effectuée dans les DROM-COM (départements et régions d'outre-mer et collectivités d'outre-mer). 
+          <li><strong>Livraison nationale :</strong> Uniquement la France métropolitaine, y compris la Corse, via le réseau de points relais Mondial Relay. Aucune livraison n'est effectuée dans les DROM-COM (départements et régions d'outre-mer et collectivités d'outre-mer).</li>
+        </ul>
       </section>
 
       {/* Article 4: Formules d'abonnement et tarifs */}
       <section aria-labelledby="cgv-tarifs">
         <h2 id="cgv-tarifs">Articles 4 - Formules d'abonnement et tarifs</h2>
-        <p>Les formules d'abonnement sont détaillées sur le site et peuvent évoluer selon les besoins du service. Les tarifs indiqués sont en euros TTC et comprennent la location, le nettoyage, et le suivi qualité. Bibli'o Jouets se réserve le droit de modifier les tarifs à tout moment, mais les modifications ne s'appliqueront qu'aux abonnements futurs. Les tarifs d'abonnement incluent les frais de port. Toute demande de livraison à domicile (hors zone locale en main propre) fera l'objet d'une facturation supplémentaire selon les tarifs en vigueur sur le site. Les abonnements donnent droit à l'expédition d'un colis de format standard. Bibli'o Jouets se réserve le droit de limiter le choix des jouets ou de demander un supplément si la combinaison d'articles choisie par le client excède les gabarits logistiques standards (poids {'>'} 5kg ou dimensions hors normes).</p>
+        <p>Les formules d'abonnement sont détaillées sur le site et peuvent évoluer selon les besoins du service. Les tarifs indiqués sont en euros TTC et comprennent la location, le nettoyage, et le suivi qualité. Bibli'o Jouets se réserve le droit de modifier les tarifs à tout moment, mais les modifications ne s'appliqueront qu'aux abonnements futurs. Les tarifs d'abonnement incluent les frais de port. Toute demande de livraison à domicile (hors zone locale en main propre) fera l'objet d'une facturation supplémentaire selon les tarifs en vigueur sur le site. Les abonnements donnent droit à l'expédition d'un colis de format standard. Bibli'o Jouets se réserve le droit de limiter le choix des jouets ou de demander un supplément si la combinaison d'articles choisie par le client excède les gabarits logistiques standards (poids {'>'} 5kg ou dimensions hors normes).
+        </p>
       </section>
 
       {/* Article 5: Modalités de commande et d'abonnement */}
@@ -100,7 +102,8 @@ function Cgv() {
       {/* Article 8: Livraison et retours */}
       <section aria-labelledby="cgv-livraison">
         <h2 id="cgv-livraison">Article 8 - Livraison et retours</h2>
-        <p>Les jouets sont livrés en livraison locale (Saussan et environs) ou acheminés via le réseau national de points relais Mondial Relay en France métropolitaine (Corse incluse), à l'exclusion des DROM-COM.  Le délai de retour des jouets est fixé à 7 jours après la fin de la période de location. 
+        <p>Les jouets sont livrés en livraison locale (Saussan et environs) ou acheminés via le réseau national de points relais Mondial Relay en France métropolitaine (Corse incluse), à l'exclusion des DROM-COM.  Le délai de retour des jouets est fixé à 7 jours après la fin de la période de location.</p>
+      </section>
 
       {/* Article  8.1 Conditions de retour en cas d'achat  */}
       <section aria-labelledby="cgv-retour-achat">
