@@ -53,8 +53,7 @@ function Cgv() {
         <h2 id="cgv-zone">Article 3 - Zone de service</h2>
         <ul>
           <li><strong>Livraison locale en main propre :</strong> Saussan, Fabrègues, Pignan.</li>
-          <li><strong>Livraison nationale :</strong> Uniquement via le réseau de points relais <strong>Mondial Relay</strong> sur tout le territoire de la France métropolitaine.</li>
-        </ul>
+          <li><strong>Livraison nationale :</strong> Uniquement la France métropolitaine, y compris la Corse, via le réseau de points relais Mondial Relay. Aucune livraison n'est effectuée dans les DROM-COM (départements et régions d'outre-mer et collectivités d'outre-mer). 
       </section>
 
       {/* Article 4: Formules d'abonnement et tarifs */}
@@ -101,8 +100,7 @@ function Cgv() {
       {/* Article 8: Livraison et retours */}
       <section aria-labelledby="cgv-livraison">
         <h2 id="cgv-livraison">Article 8 - Livraison et retours</h2>
-        <p>Les jouets sont livrés en livraison locale (Saussan et environs) ou acheminés via le réseau national de points relais Mondial Relay. Le délai de retour des jouets est fixé à 7 jours après la fin de la période de location. Tout retard de restitution au-delà du délai de 7 jours entraînera automatiquement le renouvellement tacite de l'abonnement pour une durée d'un mois supplémentaire au tarif en vigueur, le Client conservant alors la jouissance des articles pour ladite période. </p>
-      </section>
+        <p>Les jouets sont livrés en livraison locale (Saussan et environs) ou acheminés via le réseau national de points relais Mondial Relay en France métropolitaine (Corse incluse), à l'exclusion des DROM-COM.  Le délai de retour des jouets est fixé à 7 jours après la fin de la période de location. 
 
       {/* Article  8.1 Conditions de retour en cas d'achat  */}
       <section aria-labelledby="cgv-retour-achat">
