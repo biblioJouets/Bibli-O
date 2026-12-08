@@ -245,7 +245,7 @@ padding-bottom: 0;
 ========================================= */
 .how-it-works-section {
   background-color: var(--col-bg-warm);
-  padding: 72px 24px 64px;
+  padding: 72px 24px 36px;
 }
 
 .steps-container {
@@ -306,6 +306,188 @@ padding-bottom: 0;
 .step-item .shape-yellow { background-color: var(--col-yellow-mi-pastel); }
 .step-item .shape-green { background-color: var(--col-pastel-green); }
 .step-item .shape-pink { background-color: var(--col-pastel-pink); }
+
+/* =========================================
+   COMPARATIF — POURQUOI CHOISIR
+========================================= */
+.compare-section {
+  background-color: var(--col-bg-warm);
+  padding: 8px 24px 80px;
+}
+
+.compare-section h2 {
+  margin-bottom: 0.75rem !important;
+}
+
+.compare-lead {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  color: #5c4549;
+  font-size: 1.05rem;
+}
+
+.compare-card {
+  background: #ffffff;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 14px 40px rgba(46, 29, 33, 0.08), 0 2px 8px rgba(46, 29, 33, 0.04);
+  padding: 26px 16px 14px;
+  overflow: visible;
+}
+
+.compare-head,
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.5fr) repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.compare-head {
+  align-items: end;
+}
+
+.compare-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 10px;
+  min-width: 0;
+  text-align: center;
+}
+
+.compare-corner,
+.compare-feature {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.compare-corner {
+  align-items: flex-end;
+  padding-bottom: 18px;
+  color: rgba(46, 29, 33, 0.5);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.compare-col-label {
+  align-items: flex-end;
+  padding: 0 12px 16px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  color: var(--col-text);
+}
+
+.compare-col-brand {
+  background: var(--col-pastel-blue);
+  box-shadow:
+    inset 1px 0 0 rgba(110, 193, 228, 0.45),
+    inset -1px 0 0 rgba(110, 193, 228, 0.45);
+}
+
+.compare-brand-head {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  align-self: stretch;
+  justify-content: flex-end;
+  padding: 30px 12px 16px;
+  border-radius: 20px 20px 0 0;
+  box-shadow:
+    inset 1px 0 0 rgba(110, 193, 228, 0.55),
+    inset -1px 0 0 rgba(110, 193, 228, 0.55),
+    inset 0 1px 0 rgba(110, 193, 228, 0.55);
+}
+
+.compare-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: var(--col-yellow);
+  color: var(--col-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(46, 29, 33, 0.1);
+}
+
+.compare-logo-frame {
+  display: block;
+  width: 164px;
+  height: 84px;
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-logo {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  max-width: none;
+  left: -26px;
+  top: -59px;
+}
+
+.compare-brand-name {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--col-text);
+}
+
+.compare-row .compare-cell {
+  border-top: 1px solid rgba(46, 29, 33, 0.07);
+}
+
+.compare-row .compare-col-brand {
+  border-top-color: rgba(110, 193, 228, 0.35);
+}
+
+.compare-row:last-child .compare-col-brand {
+  border-radius: 0 0 20px 20px;
+  box-shadow:
+    inset 1px 0 0 rgba(110, 193, 228, 0.45),
+    inset -1px 0 0 rgba(110, 193, 228, 0.45),
+    inset 0 -1px 0 rgba(110, 193, 228, 0.45);
+  padding-bottom: 18px;
+}
+
+.compare-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.compare-pill svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.compare-pill-yes {
+  background: #7ecfa4;
+  color: #145c38;
+}
+
+.compare-pill-no {
+  background: #f19aa1;
+  color: #8c2c36;
+}
 
 
 
@@ -562,7 +744,7 @@ padding-bottom: 0;
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
 
   /* STEPS — une colonne centrée : 3 cartes étroites deviendraient trop hautes */
-  .how-it-works-section { padding: 56px 20px 48px; }
+  .how-it-works-section { padding: 56px 20px 28px; }
   .steps-container {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -597,7 +779,76 @@ padding-bottom: 0;
  
   .wave-container svg { height: 40px; width: 100%; } /* Vague plus petite, sans débordement */
 
-  .how-it-works-section { padding: 48px 20px 40px; }
+  .how-it-works-section { padding: 48px 20px 20px; }
+
+  .compare-section { padding: 4px 16px 56px; }
+  .compare-lead { font-size: 0.98rem; margin-bottom: 1.25rem; }
+  .compare-card { padding: 20px 8px 10px; border-radius: 22px; }
+
+  .compare-head,
+  .compare-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .compare-corner { display: none; }
+
+  .compare-row {
+    border-top: 1px solid rgba(46, 29, 33, 0.07);
+    padding-top: 6px;
+  }
+
+  .compare-feature {
+    grid-column: 1 / -1;
+    padding: 10px 10px 2px;
+    font-size: 0.95rem;
+    border-top: none;
+  }
+
+  .compare-row .compare-cell { border-top: none; }
+
+  .compare-row .compare-col-brand {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding-bottom: 12px;
+  }
+
+  .compare-row:last-child .compare-col-brand {
+    border-radius: 0;
+    box-shadow: none;
+    padding-bottom: 14px;
+  }
+
+  .compare-head .compare-col-brand {
+    border-radius: 16px;
+    padding: 26px 6px 12px;
+  }
+
+  .compare-col-label {
+    align-items: center;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    padding: 10px 4px;
+  }
+
+  .compare-logo-frame {
+    width: min(100%, 108px);
+    height: auto;
+    aspect-ratio: 164 / 84;
+  }
+  .compare-logo {
+    width: 119.5%;
+    height: auto;
+    left: -15.85%;
+    top: -70.2%;
+  }
+  .compare-brand-name { font-size: 0.78rem; }
+  .compare-badge { font-size: 0.65rem; padding: 6px 8px; }
+  .compare-pill { width: 30px; height: 30px; }
+  .compare-pill svg { width: 16px; height: 16px; }
+  .compare-row .compare-cell:not(.compare-feature) { padding: 8px 4px 12px; }
+  .compare-head .compare-col-label { padding: 10px 4px; }
+  .compare-feature { padding: 10px 10px 2px; }
 
   /* OFFRE SUR MESURE */
   .custom-offer-card {
