@@ -73,8 +73,8 @@ answer: "C'est un jeu d'enfant ! Vous sélectionnez d'abord les jouets qui feron
     },
     {
       icon: <Truck size={20} />,
-      question: "Est-ce que Bibli'O Jouets livre partout en France ?",
-      answer: "Nous proposons plusieurs options de livraison et de retrait ! Selon votre zone, vous pourrez choisir entre le retrait gratuit en point relais. L'objectif est de vous faciliter la vie !"
+      question: "Où livre Bibli'O Jouets ?",
+      answer: "Nous livrons en France métropolitaine et au Benelux (Belgique, Luxembourg, Pays-Bas) en Point Relais Mondial Relay, ainsi qu'à domicile sur Saussan, Fabrègues et Pignan. L'objectif est de vous faciliter la vie !"
     },
     {
       icon: <Blocks size={20} />,

@@ -2,6 +2,27 @@
 import prisma from '@/lib/core/database';
 import { sendBrevoTemplate } from '@/lib/core/brevo/client';
 import { emailService } from '../emails/email.service';
+const SHIPPING_COUNTRY_LABELS = {
+  FR: 'France',
+  BE: 'Belgique',
+  LU: 'Luxembourg',
+  NL: 'Pays-Bas',
+};
+
+const resolveShippingCountryLabel = (shipping) => {
+  const cityMatch = typeof shipping?.shippingCity === 'string'
+    ? shipping.shippingCity.match(/\((BE|LU|NL|FR)\)\s*$/i)
+    : null;
+  if (cityMatch) return SHIPPING_COUNTRY_LABELS[cityMatch[1].toUpperCase()];
+
+  const relayMatch = typeof shipping?.mondialRelayPointId === 'string'
+    ? shipping.mondialRelayPointId.match(/^(BE|LU|NL|FR)-/i)
+    : null;
+  if (relayMatch) return SHIPPING_COUNTRY_LABELS[relayMatch[1].toUpperCase()];
+
+  return 'France';
+};
+
 // ============================================================
 //  0. GARDE DE PÉRIODE DE FACTURATION
 // ============================================================
@@ -446,7 +467,8 @@ export const initiateExchange = async (orderId, userId, newCartItems, selectedPr
   
   // Récupération de l'adresse (shippingOverride s'il existe, sinon l'adresse de la commande)
   const shipping = shippingOverride ?? order;
-  const client_adresse = `${shipping.shippingName || client_nom}\n${shipping.shippingAddress || ''}\n${shipping.shippingZip || ''} ${shipping.shippingCity || ''}\nFrance`;
+  const shippingCountryLabel = resolveShippingCountryLabel(shipping);
+  const client_adresse = `${shipping.shippingName || client_nom}\n${shipping.shippingAddress || ''}\n${shipping.shippingZip || ''} ${shipping.shippingCity || ''}\n${shippingCountryLabel}`;
   
   // 8.2 Calcul de l'évolution de l'abonnement
   const previousCount = order.OrderProducts.length;
@@ -753,7 +775,7 @@ export const initiateRefill = async (sourceOrderId, userId, newCartItems, shippi
     shipping.shippingName || client_nom,
     shipping.shippingAddress,
     `${shipping.shippingZip || ''} ${shipping.shippingCity || ''}`.trim(),
-    'France',
+    resolveShippingCountryLabel(shipping),
   ].filter(Boolean).join('\n');
 
   const jouets_envoi = products.map((p) => p.name).join(' / ') || 'Nouveaux jouets';

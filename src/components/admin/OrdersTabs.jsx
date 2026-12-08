@@ -43,6 +43,30 @@ function StatusBadge({ status }) {
   );
 }
 
+const COUNTRY_INFO = {
+  FR: { code: "FR", label: "France", flag: "🇫🇷" },
+  BE: { code: "BE", label: "Belgique", flag: "🇧🇪" },
+  LU: { code: "LU", label: "Luxembourg", flag: "🇱🇺" },
+  NL: { code: "NL", label: "Pays-Bas", flag: "🇳🇱" },
+};
+
+function getOrderCountryInfo(order) {
+  const fromField = typeof order.shippingCountry === "string" ? order.shippingCountry.trim().toUpperCase() : "";
+  if (COUNTRY_INFO[fromField]) return COUNTRY_INFO[fromField];
+
+  const cityMatch = typeof order.shippingCity === "string"
+    ? order.shippingCity.match(/\((BE|LU|NL|FR)\)\s*$/i)
+    : null;
+  if (cityMatch) return COUNTRY_INFO[cityMatch[1].toUpperCase()];
+
+  const relayMatch = typeof order.mondialRelayPointId === "string"
+    ? order.mondialRelayPointId.match(/^(BE|LU|NL|FR)-/i)
+    : null;
+  if (relayMatch) return COUNTRY_INFO[relayMatch[1].toUpperCase()];
+
+  return COUNTRY_INFO.FR;
+}
+
 function formatOrderId(order) {
   const d = new Date(order.createdAt);
   const day    = String(d.getDate()).padStart(2, "0");
@@ -58,6 +82,8 @@ function printOrder(order) {
   const isMondialRelay = order.mondialRelayPointId &&
     order.mondialRelayPointId !== "DOMICILE" &&
     order.mondialRelayPointId !== "null";
+  const countryInfo = getOrderCountryInfo(order);
+  const isBenelux = isMondialRelay && countryInfo.code !== "FR";
 
   const content = `
     <html>
@@ -72,6 +98,7 @@ function printOrder(order) {
           .product { display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding: 8px 0; }
           .strong { font-weight: bold; font-size: 1.05em; }
           .mr-code { font-size: 1.4em; font-weight: bold; color: #E91E63; display: block; margin-top: 5px; }
+          .country-alert { display: inline-block; background: #ffe264; color: #2E1D21; font-weight: bold; padding: 4px 10px; border-radius: 999px; margin: 6px 0; border: 1px solid #d4a800; }
           .qty { font-weight: bold; background: #eee; padding: 2px 8px; border-radius: 4px; margin-right: 10px; }
           .footer { margin-top: 50px; border-top: 1px solid #000; padding-top: 10px; text-align: center; font-size: 12px; }
         </style>
@@ -93,9 +120,11 @@ function printOrder(order) {
 
         <div class="box">
           <h3>📍 Livraison : ${isMondialRelay ? "MONDIAL RELAY" : "DOMICILE"}</h3>
+          ${isBenelux ? `<p class="country-alert">${countryInfo.flag} DESTINATION INTERNATIONALE : ${countryInfo.label.toUpperCase()} (${countryInfo.code})</p>` : ""}
           <p class="strong">${order.shippingName ?? "—"}</p>
           <p>${order.shippingAddress ?? ""}</p>
           <p>${order.shippingZip ?? ""} ${order.shippingCity ?? ""}</p>
+          <p>Pays : <strong>${countryInfo.label} (${countryInfo.code})</strong></p>
           <p>Tél livraison : ${order.shippingPhone ?? "Non renseigné"}</p>
           ${isMondialRelay ? `<p>Code Point Relais : <span class="mr-code">${order.mondialRelayPointId}</span></p>` : ""}
         </div>
@@ -411,6 +440,8 @@ function OrderCard({ order, type, onStatusUpdate }) {
   const isMondialRelay = order.mondialRelayPointId &&
     order.mondialRelayPointId !== "DOMICILE" &&
     order.mondialRelayPointId !== "null";
+  const countryInfo = getOrderCountryInfo(order);
+  const isBenelux = isMondialRelay && countryInfo.code !== "FR";
 
   const allPurchased  = order.OrderProducts.length > 0 && order.OrderProducts.every(op => op.intent === 'PURCHASE');
   const anyPurchased  = order.OrderProducts.some(op => op.intent === 'PURCHASE');
@@ -521,6 +552,11 @@ function OrderCard({ order, type, onStatusUpdate }) {
             {order.giftCode?.code && (
               <span className={styles.giftCodeChip}>{order.giftCode.code}</span>
             )}
+            {isBenelux && (
+              <span className={styles.beneluxBadge}>
+                {countryInfo.flag} {countryInfo.label} ({countryInfo.code})
+              </span>
+            )}
           </div>
         </div>
 
@@ -580,7 +616,14 @@ function OrderCard({ order, type, onStatusUpdate }) {
                 {order.giftDeliveryMethod === "POSTAL" ? "Carte postale à domicile" : "Envoi par e-mail"}
               </p>
             ) : isMondialRelay ? (
-              <p className={styles.mrPoint}>Point Relais : <strong>{order.mondialRelayPointId}</strong></p>
+              <>
+                <p className={styles.mrPoint}>Point Relais : <strong>{order.mondialRelayPointId}</strong></p>
+                {isBenelux && (
+                  <p className={styles.beneluxDeliveryTag}>
+                    {countryInfo.flag} Pays : <strong>{countryInfo.label} ({countryInfo.code})</strong>
+                  </p>
+                )}
+              </>
             ) : (
               <p className={styles.domicileTag}>Domicile</p>
             )}

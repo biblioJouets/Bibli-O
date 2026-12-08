@@ -39,6 +39,7 @@ export default function InscriptionPage() {
   const [formData, setFormData] = useState({
     firstName: '', lastName: '', email: '', phone: '', password: '', confirmPassword: ''
   });
+  const [phonePrefix, setPhonePrefix] = useState('+33');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
@@ -46,7 +47,10 @@ export default function InscriptionPage() {
   const [showConfirm, setShowConfirm] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const value = e.target.name === 'phone'
+      ? e.target.value.replace(/\D/g, '')
+      : e.target.value;
+    setFormData({ ...formData, [e.target.name]: value });
   };
 
   const handleSubmit = async (e) => {
@@ -60,11 +64,16 @@ export default function InscriptionPage() {
       return;
     }
 
+    const cleanPhone = formData.phone.replace(/^0+/, '');
+
     try {
       const res = await fetch('/api/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          phone: `${phonePrefix}${cleanPhone}`,
+        }),
       });
 
       const data = await res.json();
@@ -105,17 +114,35 @@ export default function InscriptionPage() {
           </div>
 
           <div className="form-group">
-            <label>Téléphone </label>
-          <input 
-  type="tel" 
-  name="phone" 
-  required 
-  pattern="0[1-9]([\s\-\.]?[0-9]{2}){4}" 
-  title="Veuillez entrer un numéro de téléphone valide à 10 chiffres (ex: 06 12 34 56 78)"
-  maxLength="14"
-  onChange={handleChange} 
-  className="w-full" 
-/>          </div>
+            <label>Téléphone</label>
+            <div className="phone-input-group">
+              <select
+                className="phone-prefix-select"
+                value={phonePrefix}
+                onChange={(e) => setPhonePrefix(e.target.value)}
+                aria-label="Indicatif pays"
+              >
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+32">🇧🇪 +32</option>
+                <option value="+352">🇱🇺 +352</option>
+                <option value="+31">🇳🇱 +31</option>
+              </select>
+              <input
+                type="tel"
+                name="phone"
+                inputMode="numeric"
+                required
+                value={formData.phone}
+                pattern="[0-9]{8,10}"
+                minLength={8}
+                maxLength={10}
+                placeholder="612345678"
+                title="Veuillez entrer entre 8 et 10 chiffres sans espace"
+                onChange={handleChange}
+                className="phone-number-input"
+              />
+            </div>
+          </div>
 
           {/* 2. On passe handleChange en prop ici */}
           <PasswordInput 

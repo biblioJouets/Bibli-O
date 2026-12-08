@@ -107,18 +107,31 @@ export default function LivraisonEchangePage() {
 
   const loadMondialRelayWidget = () => {
     if (!window.$ || !window.$("#Zone_Widget").length) return;
+    const initialZip = /^\d{5}$/.test((shipping.zipCode || "").trim())
+      ? shipping.zipCode.trim()
+      : "34000";
     window.$("#Zone_Widget").html("");
     window.$("#Zone_Widget").MR_ParcelShopPicker({
       Target: "#Zone_Widget",
       Brand: process.env.NEXT_PUBLIC_MONDIAL_RELAY_BRAND_ID || "BDTEST13",
       Country: "FR",
-      PostCode: shipping.zipCode || "34000",
+      AllowedCountries: "FR,BE,LU,NL",
+      PostCode: initialZip,
       ColLivMod: "24R",
       NbResults: "7",
       Responsive: true,
       ShowResultsOnMap: true,
       OnParcelShopSelected: (data) => {
-        setSelectedRelay({ id: data.ID, name: data.Nom, address: data.Adresse1, zip: data.CP, city: data.Ville });
+        const rawCountry = data.Pays || (typeof data.ID === "string" && /^[A-Z]{2}-/.test(data.ID) ? data.ID.slice(0, 2) : "FR");
+        const country = String(rawCountry).toUpperCase();
+        setSelectedRelay({
+          id: data.ID,
+          name: data.Nom,
+          address: data.Adresse1,
+          zip: data.CP,
+          city: data.Ville,
+          country,
+        });
       }
     });
   };
@@ -133,11 +146,14 @@ export default function LivraisonEchangePage() {
 
   const buildShippingPayload = () => {
     if (deliveryMode === 'MONDIAL_RELAY' && selectedRelay) {
+      const relayCity = selectedRelay.country && selectedRelay.country !== 'FR'
+        ? `${selectedRelay.city} (${selectedRelay.country})`
+        : selectedRelay.city;
       return {
         shippingName: selectedRelay.name,
         shippingAddress: selectedRelay.address,
         shippingZip: selectedRelay.zip,
-        shippingCity: selectedRelay.city,
+        shippingCity: relayCity,
         shippingPhone: shipping.phone || null,
         mondialRelayPointId: selectedRelay.id,
       };
@@ -223,6 +239,11 @@ export default function LivraisonEchangePage() {
       return;
     }
 
+    if (!/^(\+|00)?[0-9\s\-\.]{8,16}$/.test(shipping.phone.trim())) {
+      setError("Veuillez entrer un numéro de téléphone valide (ex : 06 12 34 56 78 ou +32 470 12 34 56).");
+      return;
+    }
+
     if (deliveryMode === 'DOMICILE') {
       if (!shipping.address.trim() || !shipping.zipCode.trim() || !shipping.city.trim()) {
         setError("Veuillez renseigner votre adresse complète.");
@@ -293,7 +314,7 @@ export default function LivraisonEchangePage() {
             <div className="info-box">
               <strong className="info-title"><AlertCircle size={16} /> Info Livraison :</strong>
               La livraison à domicile est assurée uniquement sur <strong>Fabrègues, Saussan et Pignan</strong>.
-              Pour toute autre ville, choisissez <strong>Mondial Relay</strong>.
+              Pour toute autre ville en <strong>France métropolitaine et au Benelux (Belgique, Luxembourg, Pays-Bas)</strong>, choisissez un <strong>Point Relais Mondial Relay</strong>.
             </div>
             <div className="delivery-buttons-container">
               <button type="button" onClick={() => setDeliveryMode("DOMICILE")}
@@ -317,8 +338,17 @@ export default function LivraisonEchangePage() {
                 <input required placeholder="Nom" className="input-field"
                   value={shipping.lastName} onChange={(e) => setShipping({ ...shipping, lastName: e.target.value })} />
               </div>
-              <input required placeholder="Téléphone" className="input-field"
-                value={shipping.phone} onChange={(e) => setShipping({ ...shipping, phone: e.target.value })} />
+              <input
+                type="tel"
+                required
+                pattern="(\+|00)?[0-9\s\-\.]{8,16}"
+                maxLength="20"
+                title="Veuillez entrer un numéro de téléphone valide (ex : 06 12 34 56 78 ou +32 470 12 34 56)"
+                placeholder="Téléphone"
+                className="input-field"
+                value={shipping.phone}
+                onChange={(e) => setShipping({ ...shipping, phone: e.target.value })}
+              />
 
               {deliveryMode === 'DOMICILE' && (
                 <>
@@ -340,13 +370,14 @@ export default function LivraisonEchangePage() {
 
               {deliveryMode === 'MONDIAL_RELAY' && (
                 <>
-                  <input placeholder="Code postal (pour la recherche)" className="input-field"
+                  <input placeholder="Code postal (ex : 34000, 1000, 1012 AB)" className="input-field"
                     value={shipping.zipCode} onChange={(e) => setShipping({ ...shipping, zipCode: e.target.value })} />
                   <div id="Zone_Widget" style={{ minHeight: '400px', marginTop: '1rem' }} />
                   {selectedRelay && (
                     <div className="relay-selected-box">
                       <strong>📍 Point sélectionné :</strong> {selectedRelay.name}<br />
                       {selectedRelay.address}, {selectedRelay.zip} {selectedRelay.city}
+                      {selectedRelay.country && selectedRelay.country !== 'FR' ? ` (${selectedRelay.country})` : ''}
                     </div>
                   )}
                 </>

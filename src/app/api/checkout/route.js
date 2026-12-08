@@ -76,6 +76,13 @@ export async function POST(req) {
         if (!isAllowed) {
              return NextResponse.json({ error: "Adresse non éligible à la livraison domicile." }, { status: 400 });
         }
+    } else if (shippingData?.shippingZip) {
+        const zip = String(shippingData.shippingZip).trim().toUpperCase();
+        // FR (5 chiffres), BE/LU (4 chiffres ou L-XXXX), NL (4 chiffres + 2 lettres, ex : 1012 AB)
+        const isValidRelayZip = /^(\d{5}|(?:L-)?\d{4}|\d{4}\s?[A-Z]{2})$/.test(zip);
+        if (!isValidRelayZip) {
+            return NextResponse.json({ error: "Code postal invalide pour la livraison en Point Relais (FR, BE, LU, NL)." }, { status: 400 });
+        }
     }
 
     // --- DÉTECTION BOX MYSTÈRE ---
@@ -266,7 +273,7 @@ export async function POST(req) {
         shippingName: shippingData.shippingName || "",
         shippingAddress: shippingData.shippingAddress || "",
         shippingCity: shippingData.shippingCity || "",
-        shippingZip: shippingData.shippingZip || "",
+        shippingZip: (shippingData.shippingZip || "").trim(),
         shippingPhone: shippingData.shippingPhone || "",
         mondialRelayPointId: shippingData.mondialRelayPointId ? String(shippingData.mondialRelayPointId) : "",
         isBoxMystere: isBoxMystere ? "true" : "",

@@ -131,7 +131,17 @@ export default function ProfileTab() {
         </div>
         <div className="form-group">
           <label>Téléphone</label>
-          <input type="tel" value={profile.phone} onChange={(e) => setProfile({...profile, phone: e.target.value})} />
+          <input
+            type="tel"
+            value={profile.phone}
+            pattern="(\+|00)?[0-9][0-9\s\-\.]{7,18}"
+            title="Veuillez entrer un numéro de téléphone valide (ex: 06 12 34 56 78, +33 6 12 34 56 78 ou +32 470 12 34 56)"
+            maxLength={20}
+            onChange={(e) => setProfile({
+              ...profile,
+              phone: e.target.value.replace(/[^0-9+\s\-\.]/g, ''),
+            })}
+          />
         </div>
         <button type="submit" disabled={isSaving} className="btn-primary">
           {isSaving ? 'Enregistrement...' : 'Enregistrer les modifications'}

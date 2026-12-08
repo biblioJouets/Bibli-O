@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  padding-top: 80px;
   background: linear-gradient(135deg, #FFF7EB 0%, #FFFAF4 100%);
 }
 
@@ -55,6 +56,45 @@
 .form-group input:focus {
   outline: none;
   border-color: #6EC1E4; /* Votre bleu */
+}
+
+.phone-input-group {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.phone-prefix-select {
+  width: 110px;
+  flex-shrink: 0;
+  padding: 0.8rem;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #2E1D21;
+  background: #fff;
+  transition: border-color 0.3s;
+  cursor: pointer;
+}
+
+.phone-prefix-select:focus {
+  outline: none;
+  border-color: #6EC1E4;
+}
+
+.phone-number-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.phone-number-input:focus {
+  outline: none;
+  border-color: #6EC1E4;
 }
 
 .auth-button {

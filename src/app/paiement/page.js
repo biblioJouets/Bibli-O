@@ -212,18 +212,22 @@ export default function PaiementPage() {
       Target: "#Zone_Widget",
       Brand: process.env.NEXT_PUBLIC_MONDIAL_RELAY_BRAND_ID || "BDTEST13", 
       Country: "FR",
-      PostCode: shipping.zipCode || "34000", 
+      AllowedCountries: "FR,BE,LU,NL",
+      PostCode: "",
       ColLivMod: "24R",
       NbResults: "7",
       Responsive: true,
       ShowResultsOnMap: true, 
       OnParcelShopSelected: (data) => {
+        const rawCountry = data.Pays || (typeof data.ID === "string" && /^[A-Z]{2}-/.test(data.ID) ? data.ID.slice(0, 2) : "FR");
+        const country = String(rawCountry).toUpperCase();
         setSelectedRelay({
           id: data.ID,
           name: data.Nom,
           address: data.Adresse1,
           zip: data.CP,
-          city: data.Ville
+          city: data.Ville,
+          country,
         });
       }
     });
@@ -252,6 +256,12 @@ export default function PaiementPage() {
     setIsSubmitting(true);
 
     try {
+      const relayCity = selectedRelay
+        ? (selectedRelay.country && selectedRelay.country !== 'FR'
+            ? `${selectedRelay.city} (${selectedRelay.country})`
+            : selectedRelay.city)
+        : "";
+
       const finalShippingData = {
         shippingName: deliveryMode === 'MONDIAL_RELAY'
             ? selectedRelay.name
@@ -259,7 +269,7 @@ export default function PaiementPage() {
         shippingPhone: shipping.phone,
         shippingAddress: deliveryMode === 'MONDIAL_RELAY' ? selectedRelay.address : shipping.address,
         shippingZip: deliveryMode === 'MONDIAL_RELAY' ? selectedRelay.zip : shipping.zipCode,
-        shippingCity: deliveryMode === 'MONDIAL_RELAY' ? selectedRelay.city : shipping.city,
+        shippingCity: deliveryMode === 'MONDIAL_RELAY' ? relayCity : shipping.city,
         mondialRelayPointId: deliveryMode === 'MONDIAL_RELAY' ? selectedRelay.id : "DOMICILE"
       };
 
@@ -378,7 +388,19 @@ export default function PaiementPage() {
                     <input className="input-field" placeholder="Code postal" value={shipping.zipCode} onChange={(e) => setShipping({ ...shipping, zipCode: e.target.value })} />
                     <input className="input-field" placeholder="Ville" value={shipping.city} onChange={(e) => setShipping({ ...shipping, city: e.target.value })} />
                   </div>
-                  <input className="input-field" placeholder="Téléphone" value={shipping.phone} onChange={(e) => setShipping({ ...shipping, phone: e.target.value })} />
+                  <input
+                    type="tel"
+                    pattern="(\+|00)?[0-9][0-9\s\-\.]{7,18}"
+                    maxLength={20}
+                    title="Veuillez entrer un numéro de téléphone valide (ex: 06 12 34 56 78, +33 6 12 34 56 78 ou +32 470 12 34 56)"
+                    className="input-field"
+                    placeholder="Téléphone"
+                    value={shipping.phone}
+                    onChange={(e) => setShipping({
+                      ...shipping,
+                      phone: e.target.value.replace(/[^0-9+\s\-\.]/g, ''),
+                    })}
+                  />
                 </div>
               )}
             </div>
@@ -429,7 +451,7 @@ export default function PaiementPage() {
             <div className="info-box">
                 <strong className="info-title"><AlertCircle size={16}/> Info Livraison :</strong>
                 La livraison à domicile est assurée par nos soins uniquement sur <strong>Fabrègues, Saussan et Pignan</strong>.
-                Pour toute autre ville, merci de choisir <strong>Mondial Relay</strong>.
+                Pour toute autre ville en <strong>France métropolitaine et au Benelux (Belgique, Luxembourg, Pays-Bas)</strong>, merci de choisir un <strong>Point Relais Mondial Relay</strong>.
             </div>
 
             <div className="delivery-buttons-container">
@@ -489,19 +511,20 @@ export default function PaiementPage() {
                   </>
               )}
 
-              {/* Mondial Relay */}
-              {deliveryMode === 'MONDIAL_RELAY' && (
-                  <div className="row-grid-1-2-relay">
-                    <input required placeholder="Code Postal (pour la carte)" className="input-field"
-                        value={shipping.zipCode} 
-                        onChange={(e) => setShipping({...shipping, zipCode: e.target.value})} 
-                    />
-                    <div className="helper-text-relay">Code postal pour centrer la carte.</div>
-                  </div>
-              )}
-
-              <input required placeholder="Téléphone (pour le suivi)" className="input-field full-width"
-                value={shipping.phone} onChange={(e) => setShipping({...shipping, phone: e.target.value})} />
+              <input
+                type="tel"
+                required
+                pattern="(\+|00)?[0-9][0-9\s\-\.]{7,18}"
+                maxLength={20}
+                title="Veuillez entrer un numéro de téléphone valide (ex: 06 12 34 56 78, +33 6 12 34 56 78 ou +32 470 12 34 56)"
+                placeholder="Téléphone (pour le suivi)"
+                className="input-field full-width"
+                value={shipping.phone}
+                onChange={(e) => setShipping({
+                  ...shipping,
+                  phone: e.target.value.replace(/[^0-9+\s\-\.]/g, ''),
+                })}
+              />
             
               {deliveryMode === 'MONDIAL_RELAY' && (
                   <div className="relay-section-wrapper">
@@ -515,6 +538,7 @@ export default function PaiementPage() {
                               <strong>Point sélectionné :</strong><br/>
                               {selectedRelay.name}<br/>
                               {selectedRelay.address}, {selectedRelay.zip} {selectedRelay.city}
+                              {selectedRelay.country && selectedRelay.country !== 'FR' ? ` (${selectedRelay.country})` : ''}
                           </div>
                       )}
                   </div>
@@ -569,7 +593,7 @@ export default function PaiementPage() {
                 <div className="relay-summary">
                     <span className="icon-text-row"> <MapPin size={14}/> Livraison à :</span>
                     <strong>{selectedRelay.name}</strong><br/>
-                    {selectedRelay.city} ({selectedRelay.id})
+                    {selectedRelay.city}{selectedRelay.country && selectedRelay.country !== 'FR' ? ` (${selectedRelay.country})` : ''} ({selectedRelay.id})
                 </div>
             )}
             
