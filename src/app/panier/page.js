@@ -19,6 +19,14 @@ import { formatEstimatedDeliveryDate } from "@/lib/estimatedDelivery";
 import "@/styles/panier.css";
 import "@/styles/panier-gift.css";
 
+// Montant en français : "104,98 €" (espace insécable avant €, insécable fine pour les milliers)
+function formatEuroFr(amount) {
+  const negative = amount < 0;
+  const [euros, cents] = Math.abs(amount).toFixed(2).split(".");
+  const grouped = euros.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+  return `${negative ? "−" : ""}${grouped},${cents}\u00A0€`;
+}
+
 // Grille tarifaire pour affichage dans la modale downgrade
 const PRICING_MAP = {
   1: 20,
@@ -254,6 +262,12 @@ export default function PanierPage() {
   // CORRECTION : On plafonne le crédit utilisable à la valeur de la location (abonnement)
   const creditToDeduct = Math.min(giftCreditAmount, subscriptionPriceValue);
   const totalAfterCredit = baseTotal - creditToDeduct;
+
+  // Contraste location : valeur d'achat des jouets loués, seulement si elle dépasse le forfait
+  const showRentalPurchaseValue =
+    Math.round(rentalTheoreticalValue * 100) >
+    Math.round(subscriptionPriceValue * 100);
+  const rentalPurchaseValueLabel = formatEuroFr(rentalTheoreticalValue);
 
   const handleRefillValidation = () => router.push("/livraison-echange");
 
@@ -665,6 +679,12 @@ export default function PanierPage() {
                   <span className="cart-plan-price-month">/mois</span>
                 </span>
               </div>
+              {showRentalPurchaseValue && (
+                <p className="cart-plan-retail">
+                  <span className="cart-plan-retail__label">Valeur d&apos;achat :</span>
+                  <del className="cart-plan-retail__amount">{rentalPurchaseValueLabel}</del>
+                </p>
+              )}
               {isBoxMystereCart && (
                 <p className="cart-plan-details">
                   Offre non renouvelable. Passage automatique au forfait 4

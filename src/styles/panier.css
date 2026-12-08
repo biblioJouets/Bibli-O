@@ -600,6 +600,33 @@
   font-weight: normal;
 }
 
+.cart-plan-retail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  margin: 10px 0 0;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #7a5c55;
+}
+
+.cart-plan-retail__label {
+  font-weight: 600;
+}
+
+.cart-plan-retail__amount {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #c46b72;
+  color: #9a6d66;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
 .cart-plan-details {
   font-size: 0.8rem;
   color: #FF8C94;
@@ -1020,6 +1047,18 @@
   .cart-plan-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .cart-plan-box {
+    padding: 14px 12px;
+  }
+
+  .cart-plan-retail {
+    font-size: 0.85rem;
+  }
+
+  .cart-plan-retail__amount {
+    font-size: 0.95rem;
   }
 
   .modal-box {

@@ -66,6 +66,58 @@ describe('Page Panier', () => {
     ).toBeInTheDocument();
   });
 
+  it("affiche la valeur d'achat barrée des locations quand elle dépasse le forfait", () => {
+    mockCart(
+      [
+        { id: 1, quantity: 1, intent: "RENTAL", product: { id: 10, name: "Lego", price: 39.99, reference: "L1" } },
+        { id: 2, quantity: 1, intent: "RENTAL", product: { id: 11, name: "Poupée", price: 29.99, reference: "P1" } },
+        { id: 3, quantity: 2, intent: "RENTAL", product: { id: 12, name: "Puzzle", price: 17.5, reference: "Z1" } },
+        { id: 4, quantity: 1, intent: "PURCHASE", product: { id: 13, name: "Livre", price: 80, biblioPrice: 40, reference: "B1" } },
+      ],
+      { planName: "Box 3 Jouets", cartTotalDisplay: "35€" },
+    );
+
+    render(<PanierPage />);
+
+    const amount = screen.getByText("104,98 €");
+    expect(amount.tagName).toBe("DEL");
+    expect(amount).toHaveClass("cart-plan-retail__amount");
+    expect(amount.closest(".cart-plan-box")).not.toBeNull();
+    expect(screen.getByText(/Valeur d'achat/i)).toBeInTheDocument();
+  });
+
+  it("masque la valeur d'achat barrée quand elle ne dépasse pas le prix mensuel", () => {
+    mockCart(
+      [
+        { id: 1, quantity: 1, intent: "RENTAL", product: { id: 10, name: "Petit jouet", price: 20, reference: "L1" } },
+      ],
+      { planName: "Box 1 Jouet", cartTotalDisplay: "20€" },
+    );
+
+    render(<PanierPage />);
+
+    expect(screen.queryByText(/Valeur d'achat/i)).not.toBeInTheDocument();
+  });
+
+  it("met à jour la valeur d'achat barrée quand la quantité change", () => {
+    const items = [
+      { id: 1, quantity: 1, intent: "RENTAL", product: { id: 10, name: "Lego", price: 39.99, reference: "L1" } },
+    ];
+    mockCart(items, { planName: "Box 1 Jouet", cartTotalDisplay: "20€" });
+
+    const { rerender } = render(<PanierPage />);
+    expect(screen.getByText("39,99 €").closest("del")).toBeInTheDocument();
+
+    mockCart(
+      [{ ...items[0], quantity: 3 }],
+      { planName: "Box 3 Jouets", cartTotalDisplay: "35€" },
+    );
+    rerender(<PanierPage />);
+
+    expect(screen.getByText("119,97 €").closest("del")).toBeInTheDocument();
+    expect(screen.queryByText("39,99 €")).not.toBeInTheDocument();
+  });
+
   it("n'affiche pas la livraison estimée pour une carte cadeau", () => {
     mockCart([
       {
