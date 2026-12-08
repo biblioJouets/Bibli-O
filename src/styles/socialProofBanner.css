@@ -1,0 +1,204 @@
+.bj-proof,
+.bj-proof *,
+.bj-proof *::before,
+.bj-proof *::after {
+    box-sizing: border-box;
+}
+
+.bj-proof {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background-color: #6EC1E4;
+    color: #2E1D21;
+}
+
+.bj-proof-inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    text-align: center;
+}
+
+.bj-proof-copy {
+    width: 100%;
+    max-width: 34rem;
+    min-width: 0;
+}
+
+.bj-proof-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #2E1D21;
+    font-size: clamp(1.7rem, 5.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: inherit;
+}
+
+.bj-proof-title em {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: #2E1D21;
+    white-space: nowrap;
+}
+
+.bj-proof-subtitle {
+    margin: 0.7rem auto 0;
+    max-width: 28rem;
+    color: #2E1D21;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.bj-proof-stats {
+    width: 100%;
+    max-width: 22rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(46, 29, 33, 0.18);
+}
+
+.bj-proof-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 1.15rem 0.5rem 0;
+}
+
+.bj-proof-stat:first-child {
+    padding-top: 0;
+}
+
+.bj-proof-stat + .bj-proof-stat {
+    margin-top: 1.15rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(46, 29, 33, 0.18);
+}
+
+.bj-proof-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    margin: 0 0 0.45rem;
+    color: #ffe264;
+}
+
+.bj-proof-star {
+    width: 1.35rem;
+    height: 1.35rem;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.bj-proof-figure {
+    margin: 0;
+    color: #2E1D21;
+    font-size: clamp(2.5rem, 8vw, 3.15rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.bj-proof-caption {
+    margin: 0.45rem 0 0;
+    max-width: 18rem;
+    color: #2E1D21;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.bj-proof-brand {
+    white-space: nowrap;
+}
+
+@media screen and (min-width: 960px) {
+    .bj-proof-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        gap: 2.5rem;
+        padding: 3.25rem 2.5rem;
+    }
+
+    .bj-proof-copy {
+        flex: 1 1 auto;
+    }
+
+    .bj-proof-subtitle {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .bj-proof-stats {
+        width: auto;
+        max-width: none;
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: flex-start;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .bj-proof-stat {
+        width: auto;
+        padding: 0 1.75rem;
+        border-left: 1px solid rgba(46, 29, 33, 0.22);
+    }
+
+    .bj-proof-stat:first-child .bj-proof-caption {
+        max-width: none;
+        white-space: nowrap;
+    }
+
+    .bj-proof-stat:last-child {
+        width: 16.5rem;
+    }
+
+    .bj-proof-stat + .bj-proof-stat {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    /* Aligne « 100 % » sur « 5/5 », sous la rangée d'étoiles. */
+    .bj-proof-stat:last-child::before {
+        content: "";
+        display: block;
+        height: 1.35rem;
+        margin-bottom: 0.45rem;
+    }
+
+}
+
+@media screen and (max-width: 380px) {
+    .bj-proof-inner {
+        padding: 2.25rem 1rem;
+    }
+
+    .bj-proof-stars {
+        gap: 0.1rem;
+    }
+
+    .bj-proof-star {
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+}

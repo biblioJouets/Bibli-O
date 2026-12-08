@@ -14,6 +14,7 @@ import Newsletter from "@/components/Newsletter";
 import FunctionalityCard from "@/components/FunctionalityCard";
 import SubChoice from "@/components/SubChoice";
 import GoogleReviews from '@/components/GoogleReviews';
+import SocialProofBanner from '@/components/SocialProofBanner';
 import prisma from "@/lib/core/database";
 import Feature from '@/components/FeaturesSection';
 import BlogPresentation from "@/components/blogPresentation";
@@ -149,7 +150,7 @@ export default async function Homepage() {
                 {/* Section Engagements */}
         <CommitmentsCarousel />
 
-
+                <SocialProofBanner />
 
                 {/* Section Mission */}
                 <section>
