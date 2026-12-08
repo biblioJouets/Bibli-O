@@ -133,7 +133,7 @@ export default function HeaderBiblioJouets() {
                 Nos Abonnements
               </Link>
               <Link href="/mariage" className="dropdown-item" role="menuitem" onClick={closeBurger}>
-                Mariages & Événements
+                Événements sur devis
               </Link>
               <Link href="/nos-offres/carte-cadeau" className="dropdown-item" role="menuitem" onClick={closeBurger}>
                 Cartes Cadeaux
