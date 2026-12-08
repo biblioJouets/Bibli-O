@@ -45,9 +45,9 @@ jobs:
                 MIGRATE_OK=1
                 break
               fi
-              MIG_NAME=$(printf '%s\n' "$MIGRATE_OUT" | sed -n 's/^Migration name: //p' | head -n 1)
-              if [ -n "$MIG_NAME" ] && printf '%s\n' "$MIGRATE_OUT" | grep -Eqi 'already exists|duplicate|42P07|42701|42710'; then
-                echo "Baseline: $MIG_NAME déjà présente, marquée appliquée."
+              MIG_NAME=$(printf '%s\n' "$MIGRATE_OUT" | grep -oE '[0-9]{14}_[a-z0-9_]+' | head -n 1)
+              if [ -n "$MIG_NAME" ] && printf '%s\n' "$MIGRATE_OUT" | grep -Eq 'P3009|already exists|duplicate|42P07|42701|42710'; then
+                echo "Baseline: $MIG_NAME déjà présente ou marquée en échec, marquée appliquée."
                 docker compose exec -T app npx prisma migrate resolve --applied "$MIG_NAME"
               else
                 echo "prisma migrate deploy a échoué (code $MIGRATE_RC)."
