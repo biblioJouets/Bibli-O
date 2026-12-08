@@ -538,6 +538,18 @@
   font-weight: bold;
 }
 
+.cart-summary-delivery .cart-summary-row {
+  margin-bottom: 0;
+}
+
+.cart-summary-delivery-estimate {
+  margin: 6px 0 0;
+  padding-left: 26px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(46, 29, 33, 0.62);
+}
+
 .cart-summary-margin-bottom {
   margin-bottom: 25px;
 }
@@ -999,6 +1011,10 @@
 
   .cart-summary-card {
     padding: 20px 15px;
+  }
+
+  .cart-summary-delivery-estimate {
+    padding-left: 0;
   }
 
   .cart-plan-header {

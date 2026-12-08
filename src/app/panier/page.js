@@ -15,6 +15,7 @@ import {
   Package,
 } from "lucide-react";
 import ButtonBlue from "@/components/ButtonBlue";
+import { formatEstimatedDeliveryDate } from "@/lib/estimatedDelivery";
 import "@/styles/panier.css";
 import "@/styles/panier-gift.css";
 
@@ -231,6 +232,7 @@ export default function PanierPage() {
   );
   const giftAmount = giftItems.reduce((sum, item) => sum + (item.customAmount || 0), 0);
   const totalItemCount = rentalCount + purchaseCount + giftItems.length;
+  const estimatedDeliveryLabel = formatEstimatedDeliveryDate();
 
   const rentalTheoreticalValue = rentalItems.reduce(
     (total, item) => total + item.product.price * item.quantity,
@@ -707,12 +709,17 @@ export default function PanierPage() {
           )}
 
           {!isGiftCart && (
-          <div className="cart-summary-row cart-summary-margin-bottom">
-            <span className="cart-summary-delivery-label">
-              <Truck size={18} color="#88D4AB" /> Livraison
-            </span>
-            <span className="cart-summary-delivery-value">OFFERTE</span>
-          </div>
+            <div className="cart-summary-delivery cart-summary-margin-bottom">
+              <div className="cart-summary-row">
+                <span className="cart-summary-delivery-label">
+                  <Truck size={18} color="#88D4AB" /> Livraison
+                </span>
+                <span className="cart-summary-delivery-value">OFFERTE</span>
+              </div>
+              <p className="cart-summary-delivery-estimate" suppressHydrationWarning>
+                Livraison estimée le {estimatedDeliveryLabel}
+              </p>
+            </div>
           )}
 
           {/* CORRECTION: On n'affiche le prix barré que si on déduit VRAIMENT du crédit */}
