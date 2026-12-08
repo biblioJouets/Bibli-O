@@ -57,6 +57,11 @@
   object-fit: contain;
 }
 
+.feature-icon-svg {
+  display: block;
+  color: #ffffff;
+}
+
 /* Forcer le blanc pur sur les PNG (sauf pour l'assurance qui l'est déjà) */
 .icon-white {
   filter: brightness(0) invert(1);
@@ -100,18 +105,20 @@
 @media (min-width: 640px) {
   .features-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    align-items: stretch;
   }
   .organic-card {
     margin-bottom: 0; /* On retire le margin-bottom du mode vertical */
+    height: 100%;
   }
 }
 
-/* Écrans PC / Desktop (4 colonnes alignées) */
+/* Écrans PC / Desktop : 2 lignes de 3 cartes */
 @media (min-width: 1024px) {
   .features-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .features-title {
     font-size: 36px;
