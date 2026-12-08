@@ -5,7 +5,7 @@ import '@/styles/promoBanner.css';
 
 const PromoBanner = () => {
   const baseMessages = [
-    "10€ offert sur toutes les formules avec le code: BLACKFRIDAY10",
+    "🎄 Carte cadeau disponible : offrez des mois de jeux à volonté !",
     // "🐻 Code : BIBLIOMOISOFFERT",
     "🚚 Livraison dans toute la France", 
     "✨ Sans engagement et sans caution !",
