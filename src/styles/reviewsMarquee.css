@@ -1,0 +1,113 @@
+.bj-reviews-marquee,
+.bj-reviews-marquee *,
+.bj-reviews-marquee *::before,
+.bj-reviews-marquee *::after {
+    box-sizing: border-box;
+}
+
+.bj-reviews-marquee {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.35rem 0 2.75rem;
+    overflow: hidden;
+    background-color: #6EC1E4;
+    color: #2E1D21;
+}
+
+.bj-reviews-track {
+    display: flex;
+    width: max-content;
+    animation: bj-reviews-scroll 75s linear infinite;
+}
+
+.bj-reviews-marquee:hover .bj-reviews-track,
+.bj-reviews-marquee:focus-within .bj-reviews-track {
+    animation-play-state: paused;
+}
+
+.bj-reviews-group {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.bj-review-card {
+    flex: 0 0 auto;
+    width: min(21rem, 78vw);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+    padding: 1.35rem 1.35rem 1.5rem;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #2E1D21;
+    box-shadow: 0 10px 24px rgba(46, 29, 33, 0.08);
+}
+
+.bj-review-name {
+    margin: 0;
+    color: #2E1D21;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.bj-review-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+    margin: 0.55rem 0 0.75rem;
+    color: #ffe264;
+}
+
+.bj-review-star {
+    width: 1.15rem;
+    height: 1.15rem;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.bj-review-text {
+    margin: 0;
+    color: #2E1D21;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@keyframes bj-reviews-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .bj-reviews-marquee {
+        padding-bottom: 3.25rem;
+    }
+
+    .bj-review-card {
+        width: 22rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bj-reviews-track {
+        animation: none;
+    }
+
+    .bj-reviews-marquee {
+        overflow-x: auto;
+    }
+
+    .bj-reviews-group[aria-hidden="true"] {
+        display: none;
+    }
+}
