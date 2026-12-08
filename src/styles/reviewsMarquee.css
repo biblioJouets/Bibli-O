@@ -47,8 +47,38 @@
     box-shadow: 0 10px 24px rgba(46, 29, 33, 0.08);
 }
 
+.bj-review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.bj-review-avatar {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2E1D21;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.bj-avatar-blue { background-color: #DFF1F9; }
+.bj-avatar-rose { background-color: #FFD9DC; }
+.bj-avatar-green { background-color: #DAEEE6; }
+.bj-avatar-yellow { background-color: #FFF7D4; }
+.bj-avatar-lilac { background-color: #F0E4F6; }
+.bj-avatar-peach { background-color: #F8E6D4; }
+
 .bj-review-name {
     margin: 0;
+    min-width: 0;
     color: #2E1D21;
     font-size: 1.05rem;
     font-weight: 700;

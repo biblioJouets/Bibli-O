@@ -59,10 +59,23 @@ function ReviewStars() {
     );
 }
 
-function ReviewCard({ review }) {
+const AVATAR_COLORS = ["blue", "rose", "green", "yellow", "lilac", "peach"];
+
+function initialOf(name) {
+    return name.trim().charAt(0).toLocaleUpperCase("fr-FR");
+}
+
+function ReviewCard({ review, colorIndex }) {
+    const color = AVATAR_COLORS[colorIndex % AVATAR_COLORS.length];
+
     return (
         <article className="bj-review-card">
-            <p className="bj-review-name">{review.name}</p>
+            <div className="bj-review-author">
+                <span className={`bj-review-avatar bj-avatar-${color}`} aria-hidden="true">
+                    {initialOf(review.name)}
+                </span>
+                <p className="bj-review-name">{review.name}</p>
+            </div>
             <ReviewStars />
             <p className="bj-review-text">{review.text}</p>
         </article>
@@ -73,7 +86,11 @@ function ReviewGroup({ hidden = false }) {
     return (
         <div className="bj-reviews-group" aria-hidden={hidden || undefined}>
             {REVIEWS.map((review, index) => (
-                <ReviewCard key={`${hidden ? "copy" : "review"}-${index}`} review={review} />
+                <ReviewCard
+                    key={`${hidden ? "copy" : "review"}-${index}`}
+                    review={review}
+                    colorIndex={index}
+                />
             ))}
         </div>
     );
