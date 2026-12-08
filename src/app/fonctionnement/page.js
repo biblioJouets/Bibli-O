@@ -58,27 +58,22 @@ export default function FunctioningPage() {
           <div className="steps-container">
             {/* Ligne pointillée décorative (visible sur desktop) */}
             <div className="steps-connector desktop-only"></div>
-            
+
             <div className="step-item">
               <div className="step-number-shape shape-blue">1. Je choisis mes jouets</div>
               <h3>Je crée ma box</h3>
-              <p>Parcourez notre catalogue en ligne et remplissez votre box avec vos coups de cœur.</p>
+              <p>Parcourez le catalogue en ligne et choisissez les jouets et articles de puériculture, de 0 à 10 ans, qui feront briller les yeux. Remplissez votre box : au panier, la formule correspondante s'applique automatiquement.</p>
             </div>
             <div className="step-item">
-              <div className="step-number-shape shape-yellow">2. Je m'abonne</div>
-              <h3>Je choisis ma formule</h3>
-              <p>Sélectionnez l'abonnement qui correspond à votre rythme et votre budget, sans engagement.</p>
-            </div>
-            <div className="step-item">
-              <div className="step-number-shape shape-green">3. On reçoit et on joue !</div>
+              <div className="step-number-shape shape-green">2. On reçoit et on joue !</div>
               <h3>Livraison rapide</h3>
-              <p>Recevez votre box à domicile ou en point relais. Place à la découverte et au jeu !</p>
+              <p>Votre box arrive à domicile ou en point relais. Place au jeu et à la découverte, en toute liberté et sans engagement.</p>
             </div>
             <div className="step-item">
-              <div className="step-number-shape shape-pink">4. Je fais évoluer</div>
-              <h3>Échangez ou gardez !</h3>
-              <p>Envie de nouveauté ? Échangez la box. Un gros coup de cœur ? Gardez-le ou achetez-le au prix Bibli'o Jouets !</p>
-              </div>
+              <div className="step-number-shape shape-pink">3. Je fais évoluer</div>
+              <h3>Échangez, gardez ou arrêtez !</h3>
+              <p>Au bout de 3 semaines, on vous propose la suite : échanger toute la commande ou seulement une partie, garder et adopter vos coups de cœur, ou arrêter quand vous le souhaitez.</p>
+            </div>
           </div>
         </div>
       </section>
