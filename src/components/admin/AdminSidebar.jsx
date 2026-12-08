@@ -61,7 +61,7 @@ export default function AdminSidebar() {
           <p className={styles.navGroupLabel}>Tableau de bord</p>
           <Link href="/admin" className={`${styles.navItem} ${pathname === "/admin" ? styles.navItemActive : ""}`}>
             <span className={styles.navIcon}>📊</span>
-            Vue d'ensemble
+            Vue d&apos;ensemble
           </Link>
         </nav>
 

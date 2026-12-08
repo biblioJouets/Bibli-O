@@ -29,7 +29,7 @@ const Banner = () => {
         </h1>
         
         <p className="bj-banner-description">
-          L'abonnement qui libère votre salon et l'imaginaire de vos enfants. 
+          L&apos;abonnement qui libère votre salon et l&apos;imaginaire de vos enfants. 
           Économisez, préservez la planète et offrez-leur des nouveautés à volonté.
         </p>
         

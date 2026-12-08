@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { Search, Mail, Calendar, Trophy, Users } from 'lucide-react';
 import '@/styles/newsletterCompte.css';
@@ -8,21 +8,36 @@ import '@/styles/newsletterCompte.css';
 export default function NewsletterComptePage() {
   const { data: session } = useSession();
   const [subscribers, setSubscribers] = useState([]);
+  const [counts, setCounts] = useState({ total: 0, won: 0, lost: 0, none: 0 });
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filter, setFilter] = useState('all'); // all | won | lost | none
+  const [filter, setFilter] = useState('all');
+  const pageSize = 50;
 
   useEffect(() => {
     if (!session) return;
-    fetchSubscribers();
-  }, [session]);
+    const handle = setTimeout(() => {
+      fetchSubscribers(page, searchTerm, filter);
+    }, 250);
+    return () => clearTimeout(handle);
+  }, [session, page, searchTerm, filter]);
 
-  const fetchSubscribers = async () => {
+  const fetchSubscribers = async (nextPage, query, nextFilter) => {
+    setLoading(true);
     try {
-      const res = await fetch('/api/admin/newsletter');
+      const params = new URLSearchParams({
+        page: String(nextPage),
+        q: query,
+        filter: nextFilter,
+      });
+      const res = await fetch(`/api/admin/newsletter?${params}`);
       if (res.ok) {
         const data = await res.json();
-        setSubscribers(data);
+        setSubscribers(data.subscribers || []);
+        setCounts(data.counts || { total: 0, won: 0, lost: 0, none: 0 });
+        setTotal(data.total || 0);
       }
     } catch (error) {
       console.error('Erreur lors de la récupération des abonnés:', error);
@@ -30,27 +45,6 @@ export default function NewsletterComptePage() {
       setLoading(false);
     }
   };
-
-  const counts = useMemo(() => {
-    const total = subscribers.length;
-    const won = subscribers.filter((s) => s.rouletteWin === true).length;
-    const lost = subscribers.filter((s) => s.rouletteWin === false).length;
-    const none = subscribers.filter((s) => s.rouletteWin === null).length;
-    return { total, won, lost, none };
-  }, [subscribers]);
-
-  const filteredSubscribers = useMemo(() => {
-    const search = searchTerm.toLowerCase().trim();
-
-    return subscribers.filter((s) => {
-      if (filter === 'won' && s.rouletteWin !== true) return false;
-      if (filter === 'lost' && s.rouletteWin !== false) return false;
-      if (filter === 'none' && s.rouletteWin !== null) return false;
-
-      if (search && !s.email?.toLowerCase().includes(search)) return false;
-      return true;
-    });
-  }, [subscribers, searchTerm, filter]);
 
   const formatDate = (dateString) => {
     if (!dateString) return '—';
@@ -65,7 +59,7 @@ export default function NewsletterComptePage() {
 
   const renderRouletteBadge = (rouletteWin) => {
     if (rouletteWin === true) {
-      return <span className="nl-badge nl-badge-won">Gagné (Gain Bibli'o)</span>;
+      return <span className="nl-badge nl-badge-won">Gagné (Gain Bibli&apos;o)</span>;
     }
     if (rouletteWin === false) {
       return <span className="nl-badge nl-badge-lost">Perdu</span>;
@@ -82,7 +76,7 @@ export default function NewsletterComptePage() {
             Newsletter & Roulette
           </h1>
           <p className="nl-admin-subtitle">
-            Suivez les inscrits newsletter et les résultats de la Roue Bibli'o
+            Suivez les inscrits newsletter et les résultats de la Roue Bibli&apos;o
           </p>
         </div>
       </header>
@@ -126,7 +120,7 @@ export default function NewsletterComptePage() {
             placeholder="Rechercher par email..."
             className="nl-search-input"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => { setPage(1); setSearchTerm(e.target.value); }}
           />
         </div>
 
@@ -134,28 +128,28 @@ export default function NewsletterComptePage() {
           <button
             type="button"
             className={`nl-filter-btn ${filter === 'all' ? 'nl-filter-active' : ''}`}
-            onClick={() => setFilter('all')}
+            onClick={() => { setPage(1); setFilter('all'); }}
           >
             Tous
           </button>
           <button
             type="button"
             className={`nl-filter-btn nl-filter-won ${filter === 'won' ? 'nl-filter-active' : ''}`}
-            onClick={() => setFilter('won')}
+            onClick={() => { setPage(1); setFilter('won'); }}
           >
             Gagnants
           </button>
           <button
             type="button"
             className={`nl-filter-btn nl-filter-lost ${filter === 'lost' ? 'nl-filter-active' : ''}`}
-            onClick={() => setFilter('lost')}
+            onClick={() => { setPage(1); setFilter('lost'); }}
           >
             Perdants
           </button>
           <button
             type="button"
             className={`nl-filter-btn nl-filter-none ${filter === 'none' ? 'nl-filter-active' : ''}`}
-            onClick={() => setFilter('none')}
+            onClick={() => { setPage(1); setFilter('none'); }}
           >
             Non participants
           </button>
@@ -181,8 +175,8 @@ export default function NewsletterComptePage() {
               </tr>
             </thead>
             <tbody>
-              {filteredSubscribers.length > 0 ? (
-                filteredSubscribers.map((sub) => (
+              {subscribers.length > 0 ? (
+                subscribers.map((sub) => (
                   <tr key={sub.id}>
                     <td>
                       <a href={`mailto:${sub.email}`} className="nl-email-link">
@@ -203,6 +197,11 @@ export default function NewsletterComptePage() {
             </tbody>
           </table>
         )}
+      </div>
+      <div className="nl-filters-bar">
+        <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Page précédente</button>
+        <span>Page {page}</span>
+        <button type="button" disabled={page * pageSize >= total} onClick={() => setPage((p) => p + 1)}>Page suivante</button>
       </div>
     </div>
   );

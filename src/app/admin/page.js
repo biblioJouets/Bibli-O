@@ -60,7 +60,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className={styles.dashboard}>
       <div className={styles.dashboardHeader}>
-        <h1 className={styles.dashboardTitle}>Vue d'ensemble</h1>
+        <h1 className={styles.dashboardTitle}>Vue d&apos;ensemble</h1>
         <p className={styles.dashboardSubtitle}>
           {new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
         </p>

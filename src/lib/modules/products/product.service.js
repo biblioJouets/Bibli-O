@@ -30,7 +30,7 @@ export const productService = {
     async getAll(filters = {}){
         const { category, ageRange, isFeatured } = filters;
 
-        const where = {};
+        const where = { condition: { notIn: ['RETIRED', 'REPAIRING'] } };
         if (category) where.category = category;
         if (ageRange) where.ageRange = ageRange;
         if (isFeatured === 'true') where.isFeatured = true;
@@ -87,10 +87,11 @@ export const productService = {
         });
     },
 
-//delete du produit
+  // Retire le jouet du catalogue sans effacer l'historique de location.
   async delete(id) {
-    return await prisma.products.delete({
-      where: { id: parseInt(id) }
+    return await prisma.products.update({
+      where: { id: parseInt(id) },
+      data: { condition: 'RETIRED', stock: 0 },
     });
   }
 };

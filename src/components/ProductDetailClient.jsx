@@ -13,7 +13,10 @@ function HowItWorksModal({ onClose }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
@@ -389,7 +392,7 @@ export default function ProductDetailClient({ product }) {
                   </div>
                 </div>
                 {review.comment && (
-                  <p className="toy-review-comment">"{review.comment}"</p>
+                  <p className="toy-review-comment">&quot;{review.comment}&quot;</p>
                 )}
               </div>
             ))}

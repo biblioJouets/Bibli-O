@@ -60,7 +60,7 @@ export default function CookieBanner() {
         <span style={{ fontSize: "1.2em", display: "block", marginBottom: "5px", fontWeight: "bold" }}>
           🍪 Un petit cookie pour la route ?
         </span>
-        Nous utilisons des cookies pour rendre votre visite sur Bibli'O Jouets plus agréable.
+        Nous utilisons des cookies pour rendre votre visite sur Bibli&apos;O Jouets plus agréable.
       </div>
     </CookieConsent>
   );

@@ -127,6 +127,8 @@ model Orders {
   Users         Users?          @relation(fields: [userId], references: [id])
   OrderProducts OrderProducts[]
   giftCode      GiftCode?
+
+  @@index([stripeSubscriptionId])
 }
 
 enum OrderStatus {
@@ -161,7 +163,7 @@ model OrderProducts {
   renewalIntention String?   @db.VarChar(50) // "PROLONGATION", "PROLONGATION_TACITE", "RESILIATION", "RETOUR_DEMANDE", "PAIEMENT_ECHOUE", "ADOPTE", "ADOPTE_REMPLACE"
 
   Orders   Orders   @relation(fields: [OrderId], references: [id], onDelete: Cascade)
-  Products Products @relation(fields: [ProductId], references: [id], onDelete: Cascade)
+  Products Products @relation(fields: [ProductId], references: [id], onDelete: Restrict)
 
   @@id([OrderId, ProductId])
 }

@@ -36,7 +36,7 @@ const InBuilding = () => {
         <p className="subtitle">Nous préparons quelque chose de génial ! </p>
         
         <button className="cta-button" onClick={() => window.location.href = '/'}>
-          <i className="fas fa-home"></i> Retour à l'accueil
+          <i className="fas fa-home"></i> Retour à l&apos;accueil
         </button>
       </div>
     </div>

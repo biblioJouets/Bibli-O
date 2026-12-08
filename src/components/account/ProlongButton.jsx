@@ -63,7 +63,7 @@ export default function ProlongButton({ orderId, productId, currentIntention }) 
             <div className="bg-[#FFFAF4] p-6 sm:p-8 rounded-[25px] shadow-xl max-w-md w-full flex flex-col gap-4 transform transition-all animate-in fade-in zoom-in duration-200">
               <h3 className="text-xl font-bold text-[#2E1D21]">Oups, petit couac de paiement !</h3>
               <p className="text-[#2E1D21] opacity-90 text-sm leading-relaxed">
-                Pas de panique, ça arrive souvent (carte expirée, plafond de sécurité atteint...). Votre banque n'a pas autorisé le dernier prélèvement pour prolonger ce jouet.
+                Pas de panique, ça arrive souvent (carte expirée, plafond de sécurité atteint...). Votre banque n&apos;a pas autorisé le dernier prélèvement pour prolonger ce jouet.
               </p>
               <p className="text-[#2E1D21] font-medium text-sm">
                 Pour que votre enfant puisse continuer à en profiter, veuillez mettre à jour votre moyen de paiement.
@@ -109,7 +109,7 @@ export default function ProlongButton({ orderId, productId, currentIntention }) 
             <h3 className="text-xl font-bold text-[#2E1D21]">Prolonger le jouet ?</h3>
             <p className="text-[#2E1D21] opacity-90 text-sm leading-relaxed">
               Êtes-vous sûr de vouloir garder ce jouet un mois de plus ? 
-              Votre location sera prolongée de 30 jours, et le paiement s'effectuera automatiquement à votre date anniversaire.
+              Votre location sera prolongée de 30 jours, et le paiement s&apos;effectuera automatiquement à votre date anniversaire.
             </p>
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 mt-4">
               <button 

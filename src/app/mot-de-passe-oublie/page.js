@@ -5,19 +5,26 @@ import '@/styles/auth.css';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle, loading, success, error
+  const [status, setStatus] = useState('idle');
+  const [devResetUrl, setDevResetUrl] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
+    setDevResetUrl('');
     
     try {
-      await fetch('/api/auth/forgot-password', {
+      const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      // On affiche toujours success pour sécurité
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setDevResetUrl(data.devResetUrl || '');
+        setStatus('error');
+        return;
+      }
       setStatus('success');
     } catch (err) {
       setStatus('error');
@@ -51,6 +58,12 @@ export default function ForgotPasswordPage() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
+              {status === 'error' && (
+                <p className="error-message">
+                  L&apos;envoi a échoué. Brevo refuse la clé API (erreur 401). Vérifie la clé dans le tableau Brevo, puis réessaie.
+                  {devResetUrl ? <> Lien local : <a href={devResetUrl}>{devResetUrl}</a></> : null}
+                </p>
+              )}
               <button type="submit" className="auth-button" disabled={status === 'loading'}>
                 {status === 'loading' ? 'Envoi...' : 'Envoyer le lien'}
               </button>

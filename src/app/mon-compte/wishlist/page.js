@@ -1,4 +1,5 @@
 import { Heart, Bell, Share2, Baby } from 'lucide-react';
+import Link from 'next/link';
 
 export const metadata = { title: 'Ma Wishlist — Bibliojouets' };
 
@@ -22,13 +23,13 @@ export default function WishlistPage() {
             Parcourez notre bibliothèque et cliquez sur ❤️ pour sauvegarder un jouet.
           </p>
         </div>
-        <a
+        <Link
           href="/bibliotheque"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm transition-colors"
           style={{ background: '#2E1D21', color: '#fff', textDecoration: 'none' }}
         >
           Parcourir la bibliothèque →
-        </a>
+        </Link>
       </div>
 
       {/* Fonctionnalités à venir */}

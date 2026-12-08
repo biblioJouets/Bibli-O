@@ -28,13 +28,15 @@ function BlogsPageContent() {
   const searchParams = useSearchParams();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const categoryParam = searchParams.get('category') || '';
   const [filter, setFilter] = useState(() => resolveCategory(searchParams.get('category')));
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    setFilter(resolveCategory(searchParams.get('category')));
+  const [trackedCategory, setTrackedCategory] = useState(categoryParam);
+  if (categoryParam !== trackedCategory) {
+    setTrackedCategory(categoryParam);
+    setFilter(resolveCategory(categoryParam));
     setPage(1);
-  }, [searchParams]);
+  }
 
   useEffect(() => {
     fetch('/api/blogs')

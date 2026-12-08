@@ -30,7 +30,7 @@ export default function CommitmentsCarousel() {
     return (
         <section className="bj-commitments-section" aria-labelledby="engagements-title">
             <h2 className="bj-main-title" id="engagements-title">
-                Pourquoi louer plutôt <span className="bj-main-title-highlight">qu'acheter</span> ?
+                Pourquoi louer plutôt <span className="bj-main-title-highlight">qu&apos;acheter</span> ?
             </h2>
             
             <div 

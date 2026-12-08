@@ -12,7 +12,7 @@ function MentionsLegales() {
         <p>Le présent site est édité par :</p>
         <dl className="info-list">
           <dt>PLEBANI Lucas</dt>
-          <dd>pour le compte de Bibli'o Jouet, société par Actions Simplifiée Unipersonnelle (SASU)</dd>
+          <dd>pour le compte de Bibli&apos;o Jouet, société par Actions Simplifiée Unipersonnelle (SASU)</dd>
           
           <dt>Siège social</dt>
           <dd>

@@ -1,15 +1,21 @@
 // src/lib/core/brevo/client.js
 import * as Brevo from '@getbrevo/brevo';
 
-// 1. Configuration de l'instance API (Version 3)
-const apiInstance = new Brevo.TransactionalEmailsApi();
+function brevoApiKey() {
+  return (process.env.BREVO_API_KEY || "").trim().replace(/^['"]|['"]$/g, "");
+}
 
-// --- MIGRATION V3 : Nouvelle méthode d'authentification ---
-// L'ancienne méthode (authentications['apiKey']) ne fonctionne plus.
-apiInstance.setApiKey(
-  Brevo.TransactionalEmailsApiApiKeys.apiKey, 
-  process.env.BREVO_API_KEY
-);
+function applyBrevoKey(api) {
+  const key = brevoApiKey();
+  if (!key) {
+    const error = new Error("BREVO_API_KEY absente");
+    error.status = 500;
+    throw error;
+  }
+  api.setApiKey(Brevo.TransactionalEmailsApiApiKeys.apiKey, key);
+}
+
+const apiInstance = new Brevo.TransactionalEmailsApi();
 
 /**
  * Envoie un email transactionnel via un Template Brevo
@@ -31,8 +37,8 @@ export const sendBrevoTemplate = async (toEmail, templateId, params = {}, attach
   }
 
   try {
-    // AJOUT DEBUG : On vérifie juste avant l'envoi
-    console.log(`[DEBUG] Tentative envoi avec clé : ${process.env.BREVO_API_KEY ? 'PRÉSENTE (Commence par ' + process.env.BREVO_API_KEY.substring(0,5) + '...)' : 'ABSENTE ❌'}`);
+    applyBrevoKey(apiInstance);
+    console.log(`[DEBUG] Tentative envoi avec clé : ${brevoApiKey() ? "PRÉSENTE" : "ABSENTE"}`);
 
     const data = await apiInstance.sendTransacEmail(sendSmtpEmail);
     const messageId = data.messageId || data.body?.messageId;
@@ -40,14 +46,12 @@ export const sendBrevoTemplate = async (toEmail, templateId, params = {}, attach
     return { success: true, messageId };
 
   } catch (error) {
+    const details = error.response?.data || error.response?.body || null;
     console.error('🔴 [BREVO] ERREUR SYSTÈME :');
-    console.error('👉 Message:', error.message); // C'est souvent ici que se cache la vérité (ex: "getaddrinfo ENOTFOUND")
-    console.error('👉 Stack:', error.stack);
-    
-    // On loggue l'objet entier au cas où
-    console.error('👉 Objet Erreur complet:', JSON.stringify(error, Object.getOwnPropertyNames(error)));
+    console.error('👉 Message:', error.message);
+    if (details) console.error('👉 Réponse Brevo:', JSON.stringify(details));
 
-    return { success: false, error: error.message };
+    return { success: false, error: error.message, details };
   }
 };
 
@@ -58,7 +62,7 @@ export const testBrevoConnection = async () => {
     try {
         // Note: getAccount est dans AccountApi, pas TransactionalEmailsApi
         const accountApi = new Brevo.AccountApi();
-        accountApi.setApiKey(Brevo.AccountApiApiKeys.apiKey, process.env.BREVO_API_KEY);
+        accountApi.setApiKey(Brevo.AccountApiApiKeys.apiKey, brevoApiKey());
         
         const data = await accountApi.getAccount();
         console.log("[BREVO] Connexion réussie. Compte :", data.email);
@@ -86,6 +90,7 @@ export const sendBrevoHtml = async ({ toEmail, toName, subject, html, text }) =>
   if (text) sendSmtpEmail.textContent = text;
 
   try {
+    applyBrevoKey(apiInstance);
     const data = await apiInstance.sendTransacEmail(sendSmtpEmail);
     const messageId = data.messageId || data.body?.messageId;
     console.log(`[BREVO] HTML envoyé. ID: ${messageId}`);

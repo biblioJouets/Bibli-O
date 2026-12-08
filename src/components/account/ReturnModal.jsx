@@ -79,7 +79,7 @@ export default function ReturnModal({ orderId, productId, onClose, onSuccess }) 
           <>
             <h3 className="text-xl font-bold text-[#2E1D21]">Avant de partir...</h3>
             <p className="text-[#2E1D21] opacity-90 text-sm leading-relaxed">
-              Voici un code promo pour continuer l'aventure avec vos enfants !
+              Voici un code promo pour continuer l&apos;aventure avec vos enfants !
             </p>
             <div className="bg-white border border-[#A8D5A2] rounded-2xl p-4 text-center">
               <p className="text-xs text-[#2E1D21]/60 mb-1">Votre code exclusif</p>
@@ -129,11 +129,11 @@ export default function ReturnModal({ orderId, productId, onClose, onSuccess }) 
                   rel="noopener noreferrer"
                   className="mt-2 px-6 py-2.5 rounded-full bg-[#6EC1E4] hover:bg-[#5bb2d6] text-white text-sm font-medium shadow-sm transition-transform hover:scale-105 active:scale-95"
                 >
-                  Télécharger l'étiquette de retour
+                  Télécharger l&apos;étiquette de retour
                 </a>
               ) : (
                 <p className="text-xs text-[#2E1D21]/50 mt-2">
-                  Vous recevrez l'étiquette de retour par email.
+                  Vous recevrez l&apos;étiquette de retour par email.
                 </p>
               )}
             </div>

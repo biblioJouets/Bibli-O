@@ -42,5 +42,6 @@ max-width: 100%;
 /* Utilisez `body`, pas `.body` (classe), sauf si vous ajoutez explicitement cette classe). */
 body {
   padding: 0;
-
+  background-color: #FFFAF4;
+  color: #2E1D21;
 }

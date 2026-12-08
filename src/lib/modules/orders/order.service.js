@@ -258,10 +258,16 @@ export const processReturn = async (orderId, productId, userId) => {
   });
 
   // 6. DB — passer la commande en RETURNING
-  const updatedOrder = await prisma.orders.update({
-    where: { id: orderId },
+  const moved = await prisma.orders.updateMany({
+    where: { id: orderId, status: { in: ['ACTIVE', 'SHIPPED'] } },
     data: { status: 'RETURNING' },
   });
+  if (moved.count !== 1) {
+    const err = new Error("Cette commande ne peut pas être retournée.");
+    err.status = 409;
+    throw err;
+  }
+  const updatedOrder = await prisma.orders.findUnique({ where: { id: orderId } });
 
   // 7. Email Brevo
   const user = order.Users;
@@ -409,10 +415,13 @@ export const initiateExchange = async (orderId, userId, newCartItems, selectedPr
 
     // 6b. Passer l'ancienne commande en RETURNING
     // (plus besoin de hasExchangedThisMonth — la garde se base sur createdAt de la commande EXCHANGE)
-    await tx.orders.update({
-      where: { id: orderId },
+    const moved = await tx.orders.updateMany({
+      where: { id: orderId, status: 'ACTIVE' },
       data: { status: 'RETURNING' },
     });
+    if (moved.count !== 1) {
+      throw new Error("L'échange n'est disponible que pour une location en cours.");
+    }
 
     // 7. Créer la commande EXCHANGE (boîte navette) liée au client
     // Calculer rentalEndDate = nextBillingDate de la commande source (premier produit)

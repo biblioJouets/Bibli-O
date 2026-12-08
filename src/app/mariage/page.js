@@ -64,7 +64,7 @@ export default function MariageEventPage() {
             <div className="bj-mar-floating-stat bg-pink">
               <div>
                 <span className="bj-mar-stat-title">Option</span>
-                <span className="bj-mar-stat-desc">"Sérénité Hygiène" incluse</span>
+                <span className="bj-mar-stat-desc">&quot;Sérénité Hygiène&quot; incluse</span>
               </div>
             </div>
           </div>
@@ -73,10 +73,10 @@ export default function MariageEventPage() {
             <h2 className="bj-mar-h2">Une expérience <span className="bj-main-title-highlight">client unique</span>
 </h2>
             <p className="bj-mar-text">
-              Un service haut de gamme qui surprend et fidélise vos invités, en famille comme en entreprise. Nous prenons en charge l'espace enfant de A à Z.
+              Un service haut de gamme qui surprend et fidélise vos invités, en famille comme en entreprise. Nous prenons en charge l&apos;espace enfant de A à Z.
             </p>
             <p className="bj-mar-text">
-              La livraison et l'installation sont incluses sur Montpellier et ses alentours, garantissant une mise en place sans accroc.
+              La livraison et l&apos;installation sont incluses sur Montpellier et ses alentours, garantissant une mise en place sans accroc.
             </p>
             <a href="#packs" className="bj-mar-btn bj-mar-btn-secondary">Voir nos offres ↗</a>
           </div>
@@ -99,7 +99,7 @@ export default function MariageEventPage() {
             <div className="bj-mar-card bg-warm-pastel-red">
               <div className="bj-mar-icon-box bg-pink">🧘</div>
               <h3 className="bj-mar-h3">Zéro Charge Mentale</h3>
-              <p className="bj-mar-text-small">Une collaboration fluide, autonome pour vous épauler dans l'organisation.</p>
+              <p className="bj-mar-text-small">Une collaboration fluide, autonome pour vous épauler dans l&apos;organisation.</p>
             </div>
             <div className="bj-mar-card bg-warm-pastel-green">
               <div className="bj-mar-icon-box bg-green text-green">⭐</div>
@@ -132,21 +132,21 @@ export default function MariageEventPage() {
                 <div className="bj-mar-icon-small bg-blue">50€</div>
                 <div>
                   <h3 className="bj-mar-h3">Pack 6 jouets</h3>
-                  <p className="bj-mar-text-small">Ex: tapis d'éveil, balles sonores, jeux de sociétés. Option "Sérénité Hygiène", livraison & installation incluses.</p>
+                  <p className="bj-mar-text-small">Ex: tapis d&apos;éveil, balles sonores, jeux de sociétés. Option &quot;Sérénité Hygiène&quot;, livraison & installation incluses.</p>
                 </div>
               </div>
               <div className="bj-mar-service-item">
                 <div className="bj-mar-icon-small bg-pink">60€</div>
                 <div>
                   <h3 className="bj-mar-h3">Pack jouets + jeux créatifs</h3>
-                  <p className="bj-mar-text-small">Pack 6 jouets + ex: coloriages, perles, tatoo. Option "Sérénité Hygiène", livraison & installation incluses.</p>
+                  <p className="bj-mar-text-small">Pack 6 jouets + ex: coloriages, perles, tatoo. Option &quot;Sérénité Hygiène&quot;, livraison & installation incluses.</p>
                 </div>
               </div>
               <div className="bj-mar-service-item">
                 <div className="bj-mar-icon-small bg-green">70€</div>
                 <div>
                   <h3 className="bj-mar-h3">Pack jouets + jeux créatifs + décoration</h3>
-                  <p className="bj-mar-text-small">Pack 6 jouets + jeux créatifs + décorations de l'espace enfant. Option "Sérénité Hygiène", livraison & installation incluses.</p>
+                  <p className="bj-mar-text-small">Pack 6 jouets + jeux créatifs + décorations de l&apos;espace enfant. Option &quot;Sérénité Hygiène&quot;, livraison & installation incluses.</p>
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function MariageEventPage() {
             <div className="bj-mar-step-card bg-warm-pastel-red bj-mar-stagger-down">
               <span className="bj-mar-step-num bg-pink">02</span>
               <h3 className="bj-mar-h3">Sécurité & Préparation</h3>
-              <p className="bj-mar-text-small">Chaque jeu bénéficie de l'option "Sérénité Hygiène" avant l'événement.</p>
+              <p className="bj-mar-text-small">Chaque jeu bénéficie de l&apos;option &quot;Sérénité Hygiène&quot; avant l&apos;événement.</p>
             </div>
             <div className="bj-mar-step-card bg-warm-pastel-green">
               <span className="bj-mar-step-num bg-green">03</span>

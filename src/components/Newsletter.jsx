@@ -77,7 +77,7 @@ export default function Newsletter() {
         <h2 className="bj-main-title newsletter-title"> Restons <span className="bj-main-title-highlight">connectés</span> ! </h2>
        
         <p className="text-content">
-Prêt à découvrir les derniers trésors qui rejoignent notre collection ? Laissez-nous votre email pour embarquer : l'aventure Bibli'O Jouets continue directement dans votre boîte de réception !"        </p>
+Prêt à découvrir les derniers trésors qui rejoignent notre collection ? Laissez-nous votre email pour embarquer : l&apos;aventure Bibli&apos;O Jouets continue directement dans votre boîte de réception !&quot;        </p>
 
         <div className="form-newsletter">
           <form onSubmit={handleSubmit}>

@@ -253,7 +253,7 @@ function Cgu() {
         </p>
         <p>
            Toute reproduction, diffusion ou utilisation sans autorisation préalable est interdite. 
-Certains visuels et photographies présents sur le Site ont été générés ou retouchés à l'aide de technologies d'Intelligence Artificielle. Bibli'o Jouets s'efforce de garantir que ces représentations sont fidèles aux produits réels, mais elles n'ont qu'une valeur illustrative et non contractuelle. 
+Certains visuels et photographies présents sur le Site ont été générés ou retouchés à l&apos;aide de technologies d&apos;Intelligence Artificielle. Bibli&apos;o Jouets s&apos;efforce de garantir que ces représentations sont fidèles aux produits réels, mais elles n&apos;ont qu&apos;une valeur illustrative et non contractuelle. 
 
         </p>
       </section>
@@ -273,7 +273,7 @@ Certains visuels et photographies présents sur le Site ont été générés ou 
         </p>
         <p>
           
-Bibli'o Jouets collecte et traite les données personnelles de l'Utilisateur pour la gestion des abonnements, paiements et communications. Ces données sont conservées pour une durée de 3 ans à compter de la fin de la relation commerciale, à l'exception des documents comptables conservés 10 ans. L'Utilisateur dispose d'un droit d'accès, de rectification, de suppression et d'opposition via : 
+Bibli&apos;o Jouets collecte et traite les données personnelles de l&apos;Utilisateur pour la gestion des abonnements, paiements et communications. Ces données sont conservées pour une durée de 3 ans à compter de la fin de la relation commerciale, à l&apos;exception des documents comptables conservés 10 ans. L&apos;Utilisateur dispose d&apos;un droit d&apos;accès, de rectification, de suppression et d&apos;opposition via : 
 {" "}
           <a href="mailto:contact@bibliojouets.fr">
             contact@bibliojouets.fr
@@ -323,7 +323,7 @@ Une livraison locale est possible dans certaines zones géographiques définies 
  Le Client doit être présent lors du créneau de livraison convenu. En cas d’absence non signalée, les frais de re-livraison pourront être facturés.
           </p>
           <p>
-En cas d'absence non signalée lors du créneau de livraison convenu, des frais de re-livraison forfaitaires pourront être appliqués. Le montant de ces frais est précisé lors de la validation de la commande.</p>
+En cas d&apos;absence non signalée lors du créneau de livraison convenu, des frais de re-livraison forfaitaires pourront être appliqués. Le montant de ces frais est précisé lors de la validation de la commande.</p>
         </section>
 
         <section aria-labelledby="cgu-liv-retour">

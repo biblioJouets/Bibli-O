@@ -8,8 +8,14 @@ import { useCart } from '@/context/CartContext';
 jest.mock('next-auth/react');
 jest.mock('@/context/CartContext');
 
-jest.mock('next/link', () => ({ children, href }) => <a href={href}>{children}</a>);
-jest.mock('next/image', () => (props) => <img {...props} />);
+jest.mock('next/link', () => {
+  function Link({ children, href }) { return <a href={href}>{children}</a>; }
+  return Link;
+});
+jest.mock('next/image', () => {
+  function Image(props) { return <img alt="" {...props} />; }
+  return Image;
+});
 
 describe('Header Component', () => {
   beforeEach(() => {

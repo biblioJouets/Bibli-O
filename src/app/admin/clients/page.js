@@ -9,20 +9,29 @@ import '@/styles/client.css';
 export default function AdminClientsPage() {
   const { data: session } = useSession();
   const [clients, setClients] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const pageSize = 50;
 
   useEffect(() => {
-    fetchClients();
-  }, [session]);
+    if (!session) return;
+    const handle = setTimeout(() => {
+      fetchClients(page, searchTerm);
+    }, 250);
+    return () => clearTimeout(handle);
+  }, [session, page, searchTerm]);
 
-  const fetchClients = async () => {
+  const fetchClients = async (nextPage, query) => {
+    setLoading(true);
     try {
-      const res = await fetch('/api/admin/users'); 
+      const params = new URLSearchParams({ page: String(nextPage), q: query });
+      const res = await fetch(`/api/admin/users?${params}`);
       if (res.ok) {
         const data = await res.json();
-        data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        setClients(data);
+        setClients(data.users || []);
+        setTotal(data.total || 0);
       }
     } catch (error) {
       console.error("Erreur lors de la récupération des clients:", error);
@@ -31,11 +40,7 @@ export default function AdminClientsPage() {
     }
   };
 
-  const filteredClients = clients.filter(c => {
-    const search = searchTerm.toLowerCase();
-    const fullName = `${c.firstName}${c.lastName}`.toLowerCase();
-    return fullName.includes(search) || c.email?.toLowerCase().includes(search);
-  });
+  const filteredClients = clients;
 
   const formatDate = (dateString) => {
     if (!dateString) return '-';
@@ -66,8 +71,8 @@ export default function AdminClientsPage() {
             type="text" 
             placeholder="Rechercher par nom, prénom ou email..." 
             className="search-input"
-            value={searchTerm} 
-            onChange={(e) => setSearchTerm(e.target.value)}
+            value={searchTerm}
+            onChange={(e) => { setPage(1); setSearchTerm(e.target.value); }}
           />
         </div>
         
@@ -76,7 +81,7 @@ export default function AdminClientsPage() {
           <div className="total-clients-badge">
             <Users size={18} style={{ color: '#6EC1E4' }} />
             <span>
-              <strong>{clients.length}</strong> inscrit{clients.length > 1 ? 's' : ''} au total
+              <strong>{total}</strong> inscrit{total > 1 ? 's' : ''} au total
             </span>
           </div>
         )}
@@ -100,8 +105,8 @@ export default function AdminClientsPage() {
             <tbody>
               {filteredClients.length > 0 ? (
                 filteredClients.map(client => {
-                  const hasOrders = client.Orders && client.Orders.length > 0;
-                  const orderCount = client.Orders ? client.Orders.length : 0;
+                  const orderCount = client._count?.Orders || 0;
+                  const hasOrders = orderCount > 0;
 
                   return (
                     <tr key={client.id}>
@@ -147,6 +152,11 @@ export default function AdminClientsPage() {
             </tbody>
           </table>
         )}
+      </div>
+      <div className="admin-filters-bar">
+        <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Page précédente</button>
+        <span>Page {page}</span>
+        <button type="button" disabled={page * pageSize >= total} onClick={() => setPage((p) => p + 1)}>Page suivante</button>
       </div>
     </div>
   );

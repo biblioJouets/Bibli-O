@@ -62,7 +62,7 @@ export async function DELETE(request, { params }) {
 
     // 3. Traitement
     await productService.delete(id);
-    return NextResponse.json({ success: true, message: "Produit supprimé" });
+    return NextResponse.json({ success: true, message: "Produit retiré du catalogue" });
 
   } catch (error) {
     return NextResponse.json({ error: "Erreur suppression" }, { status: 500 });

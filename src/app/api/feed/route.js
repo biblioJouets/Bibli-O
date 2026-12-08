@@ -6,7 +6,7 @@ export async function GET() {
   try {
     // Récupération de tous les produits depuis la BDD
     // Assure-toi que cette méthode existe dans ton productService et renvoie tout le catalogue
-    const products = await productService.getAllProducts(); 
+    const products = await productService.getAll(); 
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">

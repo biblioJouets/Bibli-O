@@ -82,7 +82,7 @@ async getById(request, { params }) {
       const id = resolvedParams.id;
 
       await productService.delete(id);
-      return NextResponse.json({ message: "Produit supprimé avec succès" });
+      return NextResponse.json({ message: "Produit retiré du catalogue" });
     } catch (error) {
       console.error("Erreur DELETE produit:", error);
       return NextResponse.json({ message: "Erreur suppression" }, { status: 500 });

@@ -1,36 +1,18 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { NextResponse } from "next/server";
-import { createOrder } from "@/lib/modules/orders/order.service"; 
 import prisma from "@/lib/core/database";
 
-// 1. POST: Créer une commande (Client) - inchangé
-export async function POST(req) {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session) return NextResponse.json({ message: "Non autorisé" }, { status: 401 });
-
-    const body = await req.json();
-    const { cartItems, totalAmount, shippingData } = body;
-
-    const user = await prisma.users.findUnique({ where: { email: session.user.email } });
-    if (!user) return NextResponse.json({ message: "Utilisateur introuvable" }, { status: 404 });
-
-    const order = await createOrder(
-      user.id,
-      { items: cartItems },
-      parseFloat(totalAmount),
-      shippingData
-    );
-
-    return NextResponse.json({ success: true, orderId: order.id }, { status: 201 });
-  } catch (error) {
-    console.error("Erreur API Order POST:", error);
-    return NextResponse.json({ message: "Erreur serveur" }, { status: 500 });
-  }
+// Les commandes payantes sont créées par le webhook Stripe vérifié.
+// Ce POST acceptait un totalAmount client et décrémentait le stock sans paiement.
+export async function POST() {
+  return NextResponse.json(
+    { message: "Les commandes sont créées après confirmation du paiement." },
+    { status: 405 }
+  );
 }
 
-// 2. GET: Lister les commandes (Admin)
+// 2. GET: Lister les commandes (Admin), paginé
 export async function GET(req) {
   try {
     const session = await getServerSession(authOptions);
@@ -38,21 +20,34 @@ export async function GET(req) {
         return NextResponse.json({ error: "Accès interdit" }, { status: 403 });
     }
 
-    const orders = await prisma.orders.findMany({
-      include: {
-        Users: { // Infos client
-          select: { firstName: true, lastName: true, email: true, phone: true }
-        },
-        OrderProducts: { // Produits commandés
-          include: {
-            Products: true
-          }
-        }
-      },
-      orderBy: { createdAt: 'desc' } // Les plus récentes en haut
-    });
+    const { searchParams } = new URL(req.url);
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+    const pageSize = 50;
 
-    return NextResponse.json(orders);
+    const where = {};
+    const [orders, total] = await Promise.all([
+      prisma.orders.findMany({
+        where,
+        include: {
+          Users: {
+            select: { firstName: true, lastName: true, email: true, phone: true }
+          },
+          OrderProducts: {
+            include: {
+              Products: {
+                select: { id: true, name: true, images: true, reference: true, price: true, biblioPrice: true }
+              }
+            }
+          }
+        },
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      prisma.orders.count({ where }),
+    ]);
+
+    return NextResponse.json({ orders, total, page, pageSize });
   } catch (error) {
     console.error("Erreur API Order GET:", error);
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });

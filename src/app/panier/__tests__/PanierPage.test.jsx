@@ -9,13 +9,22 @@ jest.mock('@/context/CartContext');
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: jest.fn() }),
 }));
-jest.mock('next/link', () => ({ children, href }) => <a href={href}>{children}</a>);
+jest.mock('next/link', () => {
+  function Link({ children, href }) { return <a href={href}>{children}</a>; }
+  return Link;
+});
 
-jest.mock('next/image', () => ({ src, alt, fill, ...props }) => (
-  <img src={src} alt={alt} {...props} />
-));
+jest.mock('next/image', () => {
+  function Image({ src, alt, fill, ...props }) {
+    return <img src={src} alt={alt} {...props} />;
+  }
+  return Image;
+});
 
-jest.mock('@/components/ButtonBlue', () => ({ text }) => <button>{text}</button>);
+jest.mock('@/components/ButtonBlue', () => {
+  function ButtonBlue({ text }) { return <button>{text}</button>; }
+  return ButtonBlue;
+});
 
 function mockCart(items, extras = {}) {
   useCart.mockReturnValue({

@@ -59,10 +59,10 @@ answer: "C'est un jeu d'enfant ! Vous sélectionnez d'abord les jouets qui feron
       answer: (
         <>
           Pour de multiples raisons géniales ! <br />
-          <strong>Écologie :</strong> Vous participez activement à l'économie circulaire et réduisez le gaspillage. <br />
+          <strong>Écologie :</strong> Vous participez activement à l&apos;économie circulaire et réduisez le gaspillage. <br />
           <strong>Économie :</strong> Accédez à des jouets de qualité sans dépenser une fortune et sans vous encombrer. <br />
-          <strong>Nouveauté :</strong> Votre enfant bénéficie d'une variété constante de jouets, toujours adaptés à son développement, sans que vous ayez à les stocker ou à les revendre. <br />
-          <strong>Découverte :</strong> Permet à vos enfants d'expérimenter de nouveaux jeux et de développer de nouvelles compétences sans engagement à long terme.
+          <strong>Nouveauté :</strong> Votre enfant bénéficie d&apos;une variété constante de jouets, toujours adaptés à son développement, sans que vous ayez à les stocker ou à les revendre. <br />
+          <strong>Découverte :</strong> Permet à vos enfants d&apos;expérimenter de nouveaux jeux et de développer de nouvelles compétences sans engagement à long terme.
         </>
       )
     },
@@ -100,7 +100,7 @@ answer: "C'est un jeu d'enfant ! Vous sélectionnez d'abord les jouets qui feron
         
           <h1 className="faq-title">Les questions des (grands) curieux</h1>
           <p className="faq-subtitle">
-            On vous dit tout sur le fonctionnement de Bibli'O Jouets. Une question en particulier ?{' '}
+            On vous dit tout sur le fonctionnement de Bibli&apos;O Jouets. Une question en particulier ?{' '}
             <a href="/contact" className="faq-link">Contacter nous directement</a>.
           </p>
 

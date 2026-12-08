@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import prisma from "@/lib/core/database/index";
 import OrdersTabs from "@/components/admin/OrdersTabs";
 
@@ -31,52 +32,40 @@ const orderInclude = {
   },
 };
 
-export default async function AdminOrdersPage() {
+export default async function AdminOrdersPage({ searchParams }) {
   const session = await getServerSession(authOptions);
   if (!session || session.user.role !== "ADMIN") redirect("/");
 
+  const params = await searchParams;
+  const page = Math.max(1, parseInt(params?.page || "1", 10) || 1);
+  const pageSize = 50;
+  const skip = (page - 1) * pageSize;
+
+  const paged = (where, orderBy) =>
+    prisma.orders.findMany({
+      where,
+      include: orderInclude,
+      orderBy,
+      skip,
+      take: pageSize,
+    });
+
   const [rentalOrders, exchangeOrders, returningOrders, adoptionOrders, refillOrders, giftOrders] =
     await Promise.all([
-      prisma.orders.findMany({
-        where: { orderType: "RENTAL" },
-        include: orderInclude,
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.orders.findMany({
-        where: { orderType: "EXCHANGE" },
-        include: orderInclude,
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.orders.findMany({
-        where: { status: { in: ["RETURNING", "RETURNED"] } },
-        include: orderInclude,
-        orderBy: { updatedAt: "desc" },
-      }),
-      // Adoptions = commandes dédiées ADOPTION + commandes RENTAL/EXCHANGE
-      // contenant au moins un jouet marqué ADOPTE (cas historique)
-      prisma.orders.findMany({
-        where: {
-          OR: [
-            { orderType: "ADOPTION" },
-            {
-              orderType: { in: ["RENTAL", "EXCHANGE"] },
-              OrderProducts: { some: { renewalIntention: "ADOPTE" } },
-            },
-          ],
-        },
-        include: orderInclude,
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.orders.findMany({
-        where: { orderType: "REFILL" },
-        include: orderInclude,
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.orders.findMany({
-        where: { orderType: "GIFT_CARD" },
-        include: orderInclude,
-        orderBy: { createdAt: "desc" },
-      }),
+      paged({ orderType: "RENTAL" }, { createdAt: "desc" }),
+      paged({ orderType: "EXCHANGE" }, { createdAt: "desc" }),
+      paged({ status: { in: ["RETURNING", "RETURNED"] } }, { updatedAt: "desc" }),
+      paged({
+        OR: [
+          { orderType: "ADOPTION" },
+          {
+            orderType: { in: ["RENTAL", "EXCHANGE"] },
+            OrderProducts: { some: { renewalIntention: "ADOPTE" } },
+          },
+        ],
+      }, { createdAt: "desc" }),
+      paged({ orderType: "REFILL" }, { createdAt: "desc" }),
+      paged({ orderType: "GIFT_CARD" }, { createdAt: "desc" }),
     ]);
 
   // Exclure de Location les commandes dont TOUS les produits sont marqués ADOPTE
@@ -100,8 +89,17 @@ export default async function AdminOrdersPage() {
       })),
     }));
 
+  const hasMore = [rentalOrders, exchangeOrders, returningOrders, adoptionOrders, refillOrders, giftOrders]
+    .some((list) => list.length === pageSize);
+
   return (
-    <OrdersTabs
+    <>
+      <nav aria-label="Pages de commandes" style={{ display: "flex", gap: "12px", alignItems: "center", margin: "12px 24px", color: "#2E1D21" }}>
+        {page > 1 ? <Link href={`/admin/orders?page=${page - 1}`}>Page précédente</Link> : <span>Page précédente</span>}
+        <span>Page {page} · {pageSize} commandes par onglet</span>
+        {hasMore ? <Link href={`/admin/orders?page=${page + 1}`}>Page suivante</Link> : <span>Page suivante</span>}
+      </nav>
+      <OrdersTabs
       rentalOrders={serialize(filteredRentalOrders)}
       exchangeOrders={serialize(exchangeOrders)}
       returningOrders={serialize(returningOrders)}
@@ -109,5 +107,6 @@ export default async function AdminOrdersPage() {
       refillOrders={serialize(refillOrders)}
       giftOrders={serialize(giftOrders)}
     />
+    </>
   );
 }

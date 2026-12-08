@@ -23,6 +23,7 @@ export default function GiftCardForm() {
   });
   const [error, setError] = useState("");
 
+  /* eslint-disable react-hooks/set-state-in-effect -- brouillon sessionStorage, lecture client-only après hydratation */
   useEffect(() => {
     const raw = sessionStorage.getItem(PENDING_KEY);
     if (!raw) return;
@@ -44,6 +45,7 @@ export default function GiftCardForm() {
       setError("");
     }
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const numericAmount = Math.floor(Number(String(amount).replace(/[^\d]/g, "")) || 0);
 

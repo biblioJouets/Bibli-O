@@ -1,7 +1,7 @@
 // src/app/connexion/page.js
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -12,30 +12,22 @@ export default function ConnexionPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [formData, setFormData] = useState({ email: '', password: '' });
-  const [error, setError] = useState('');
+  const queryError = searchParams.get('error') === 'CredentialsSignin'
+    ? "Email ou mot de passe incorrect."
+    : '';
+  const successMessage = searchParams.get('success')
+    ? "Compte créé avec succès ! Connectez-vous."
+    : '';
+  const infoMessage = searchParams.get('message') || '';
+  const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
-  const [infoMessage, setInfoMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-
-  useEffect(() => {
-    if (searchParams.get('success')) {
-      setSuccessMessage("Compte créé avec succès ! Connectez-vous.");
-    }
-    if (searchParams.get('error') === 'CredentialsSignin') {
-      setError("Email ou mot de passe incorrect.");
-    }
-    const messageParam = searchParams.get('message');
-    if (messageParam) {
-      setInfoMessage(messageParam);
-    }
-
-  }, [searchParams]);
+  const error = formError || queryError;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
+    setFormError('');
 
     try {
       const res = await signIn('credentials', {
@@ -46,9 +38,9 @@ export default function ConnexionPage() {
 
       if (res?.error) {
         if (res.error.includes("Trop de tentatives")) {
-           setError("⛔ Trop de tentatives. Veuillez patienter 1 minute.");
+           setFormError("⛔ Trop de tentatives. Veuillez patienter 1 minute.");
         } else {
-           setError("Email ou mot de passe incorrect.");
+           setFormError("Email ou mot de passe incorrect.");
         }
         setLoading(false);
       } else {
@@ -60,7 +52,7 @@ export default function ConnexionPage() {
         router.push(nextUrl);
       }
     } catch (err) {
-      setError("Une erreur est survenue.");
+      setFormError("Une erreur est survenue.");
       setLoading(false);
     }
   };

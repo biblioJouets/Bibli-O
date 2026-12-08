@@ -32,6 +32,33 @@ jobs:
             # 5. Relancer (Plus besoin de sudo car lucas est dans le groupe docker)
             docker compose up -d --build
 
+            # 5b. Migrations. Une base créée avec db push n'a pas d'historique :
+            # si une migration échoue parce que l'objet existe déjà, on la marque
+            # appliquée et on poursuit avec les suivantes.
+            MIGRATE_OK=0
+            attempt=0
+            while [ "$attempt" -lt 30 ]; do
+              attempt=$((attempt + 1))
+              MIGRATE_OUT=$(docker compose exec -T app npx prisma migrate deploy 2>&1) && MIGRATE_RC=0 || MIGRATE_RC=$?
+              printf '%s\n' "$MIGRATE_OUT"
+              if [ "$MIGRATE_RC" -eq 0 ]; then
+                MIGRATE_OK=1
+                break
+              fi
+              MIG_NAME=$(printf '%s\n' "$MIGRATE_OUT" | sed -n 's/^Migration name: //p' | head -n 1)
+              if [ -n "$MIG_NAME" ] && printf '%s\n' "$MIGRATE_OUT" | grep -Eqi 'already exists|duplicate|42P07|42701|42710'; then
+                echo "Baseline: $MIG_NAME déjà présente, marquée appliquée."
+                docker compose exec -T app npx prisma migrate resolve --applied "$MIG_NAME"
+              else
+                echo "prisma migrate deploy a échoué (code $MIGRATE_RC)."
+                exit "$MIGRATE_RC"
+              fi
+            done
+            if [ "$MIGRATE_OK" -ne 1 ]; then
+              echo "prisma migrate deploy n'a pas convergé."
+              exit 1
+            fi
+
             # 6. Colonnes blog absentes si la migration Prisma n'a pas été jouée
             docker compose exec -T db psql -U lucas -d biblio_jouets -v ON_ERROR_STOP=1 <<'SQL'
             CREATE TABLE IF NOT EXISTS "BlogPost" (

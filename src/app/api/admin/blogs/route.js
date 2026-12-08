@@ -177,12 +177,22 @@ function errorResponse(error, action) {
 
 // ─── Handlers ──────────────────────────────────────────────────────────────
 
-export async function GET() {
+export async function GET(request) {
   try {
     await requireAdmin();
     await ensureBlogPostSchema();
-    const posts = await prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' } });
-    return NextResponse.json(posts);
+    const { searchParams } = new URL(request.url);
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
+    const pageSize = 50;
+    const [posts, total] = await Promise.all([
+      prisma.blogPost.findMany({
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      prisma.blogPost.count(),
+    ]);
+    return NextResponse.json(posts, { headers: { 'X-Total-Count': String(total) } });
   } catch (error) {
     return errorResponse(error, 'GET');
   }

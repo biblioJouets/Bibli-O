@@ -1036,16 +1036,20 @@ export default function AdminBlogsPage() {
   const [view, setView] = useState('list'); // 'list' | 'builder'
   const [editingArticle, setEditingArticle] = useState(null);
   const [articles, setArticles] = useState([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Chargement initial
   useEffect(() => {
-    fetch('/api/admin/blogs')
-      .then(readApiResponse)
+    fetch(`/api/admin/blogs?page=${page}`)
+      .then(async (res) => {
+        setTotal(Number(res.headers.get('X-Total-Count') || 0));
+        return readApiResponse(res);
+      })
       .then((data) => { if (Array.isArray(data)) setArticles(data); })
       .catch((err) => console.error('[AdminBlogs] chargement échoué :', err))
       .finally(() => setLoading(false));
-  }, []);
+  }, [page]);
 
   const handleNew = () => {
     setEditingArticle(null);
@@ -1087,11 +1091,18 @@ export default function AdminBlogsPage() {
   }
 
   return (
-    <ArticleListView
-      articles={articles}
-      onNew={handleNew}
-      onEdit={handleEdit}
-      onDelete={handleDelete}
-    />
+    <>
+      <ArticleListView
+        articles={articles}
+        onNew={handleNew}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', margin: '16px 24px', color: '#2E1D21' }}>
+        <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Page précédente</button>
+        <span>Page {page}{loading ? '…' : ''} / {Math.max(1, Math.ceil(total / 50) || 1)}</span>
+        <button type="button" disabled={page * 50 >= total} onClick={() => setPage((p) => p + 1)}>Page suivante</button>
+      </div>
+    </>
   );
 }

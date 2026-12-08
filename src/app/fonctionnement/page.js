@@ -122,7 +122,7 @@ export default function FunctioningPage() {
       {/* --- SECTION COMMENT ÇA MARCHE --- */}
       <section className="how-it-works-section">
         <div className="container">
-          <h2>C'est un jeu d'enfant !</h2>
+          <h2>C&apos;est un jeu d&apos;enfant !</h2>
           <div className="steps-container">
             {/* Ligne pointillée décorative (visible sur desktop) */}
             <div className="steps-connector desktop-only"></div>
@@ -130,7 +130,7 @@ export default function FunctioningPage() {
             <div className="step-item">
               <div className="step-number-shape shape-blue">1. Je choisis mes jouets</div>
               <h3>Je crée ma box</h3>
-              <p>Parcourez le catalogue en ligne et choisissez les jouets et articles de puériculture, de 0 à 10 ans, qui feront briller les yeux. Remplissez votre box : au panier, la formule correspondante s'applique automatiquement.</p>
+              <p>Parcourez le catalogue en ligne et choisissez les jouets et articles de puériculture, de 0 à 10 ans, qui feront briller les yeux. Remplissez votre box : au panier, la formule correspondante s&apos;applique automatiquement.</p>
             </div>
             <div className="step-item">
               <div className="step-number-shape shape-green">2. On reçoit et on joue !</div>
@@ -216,7 +216,7 @@ export default function FunctioningPage() {
       <section className="footer-cta-section">
         <div className="container">
           <h2>Prêts à transformer leur salle de jeu (et votre quotidien) ?</h2>
-          <a href="/abonnements" className="btn btn-pink btn-large">Je commence l'aventure maintenant</a>
+          <a href="/abonnements" className="btn btn-pink btn-large">Je commence l&apos;aventure maintenant</a>
         </div>
       </section>
     </div>

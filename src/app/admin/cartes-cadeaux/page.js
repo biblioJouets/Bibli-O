@@ -28,22 +28,31 @@ function CopyButton({ text }) {
 
 export default function CartCadeauxPage() {
   const [codes, setCodes] = useState([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [amount, setAmount] = useState(30);
   const [count, setCount] = useState(1);
   const [genStatus, setGenStatus] = useState("idle");
   const [genMessage, setGenMessage] = useState("");
   const [newCodes, setNewCodes] = useState([]);
+  const [refresh, setRefresh] = useState(0);
 
-  async function fetchCodes() {
-    setLoading(true);
-    const res = await fetch("/api/admin/gift-codes");
-    const data = await res.json();
-    setCodes(data.codes ?? []);
-    setLoading(false);
-  }
-
-  useEffect(() => { fetchCodes(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/admin/gift-codes?page=${page}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        setCodes(data.codes ?? []);
+        setTotal(data.total ?? 0);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [page, refresh]);
 
   async function handleGenerate(e) {
     e.preventDefault();
@@ -62,16 +71,16 @@ export default function CartCadeauxPage() {
       setGenStatus("success");
       setGenMessage(`${data.codes.length} code(s) généré(s) avec succès.`);
       setNewCodes(data.codes);
-      fetchCodes();
+      setLoading(true);
+      setRefresh((value) => value + 1);
     } else {
       setGenStatus("error");
       setGenMessage(data.error || "Erreur lors de la génération.");
     }
   }
 
-  const total = codes.length;
   const used = codes.filter((c) => c.isUsed).length;
-  const available = total - used;
+  const available = codes.length - used;
 
   return (
     <div className="admin-gifts">
@@ -173,6 +182,11 @@ export default function CartCadeauxPage() {
             </table>
           </div>
         )}
+        <div style={{ display: "flex", gap: "12px", alignItems: "center", marginTop: "16px" }}>
+          <button type="button" disabled={page <= 1} onClick={() => { setLoading(true); setPage((p) => p - 1); }}>Page précédente</button>
+          <span>Page {page}</span>
+          <button type="button" disabled={page * 50 >= total} onClick={() => { setLoading(true); setPage((p) => p + 1); }}>Page suivante</button>
+        </div>
       </div>
     </div>
   );

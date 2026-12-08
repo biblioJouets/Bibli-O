@@ -447,7 +447,7 @@ export default function PanierPage() {
                 Mode Réassort — Gratuit
               </p>
               <p className="cart-refill-banner__subtitle">
-                Choisissez jusqu'à {refillSlots} jouet
+                Choisissez jusqu&apos;à {refillSlots} jouet
                 {refillSlots > 1 ? "s" : ""} pour remplacer vos jouets adoptés.
               </p>
             </div>
@@ -747,7 +747,7 @@ export default function PanierPage() {
                 </strong>
               </div>
               <p className="text-xs text-[#2E1D21] opacity-70 italic mt-1 ml-6">
-                * S'applique uniquement sur l'abonnement (location).
+                * S&apos;applique uniquement sur l&apos;abonnement (location).
               </p>
             </div>
           )}

@@ -76,7 +76,7 @@ export default function BiblioRoulette() {
     <div className="roulette-wrapper">
       <div className="roulette-blob-bg"></div>
       
-      <h2 className="roulette-title">La Roue Bibli'o</h2>
+      <h2 className="roulette-title">La Roue Bibli&apos;o</h2>
       <p className="roulette-subtitle">Un email = Une chance de gagner !</p>
 
       <div className="wheel-box">
@@ -88,15 +88,15 @@ export default function BiblioRoulette() {
           >
             {/* Les 10 cases (5 "Oups ! Raté" et 5 "Gain Bibli'o") */}
             <div className="slice-text s-1">Oups !<br/>Raté</div>
-            <div className="slice-text s-2">Gain<br/>Bibli'o</div>
+            <div className="slice-text s-2">Gain<br/>Bibli&apos;o</div>
             <div className="slice-text s-3">Oups !<br/>Raté</div>
-            <div className="slice-text s-4">Gain<br/>Bibli'o</div>
+            <div className="slice-text s-4">Gain<br/>Bibli&apos;o</div>
             <div className="slice-text s-5">Oups !<br/>Raté</div>
-            <div className="slice-text s-6">Gain<br/>Bibli'o</div>
+            <div className="slice-text s-6">Gain<br/>Bibli&apos;o</div>
             <div className="slice-text s-7">Oups !<br/>Raté</div>
-            <div className="slice-text s-8">Gain<br/>Bibli'o</div>
+            <div className="slice-text s-8">Gain<br/>Bibli&apos;o</div>
             <div className="slice-text s-9">Oups !<br/>Raté</div>
-            <div className="slice-text s-10">Gain<br/>Bibli'o</div>
+            <div className="slice-text s-10">Gain<br/>Bibli&apos;o</div>
           </div>
         </div>
         <div className="wheel-pivot"></div>

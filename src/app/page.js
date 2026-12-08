@@ -113,7 +113,7 @@ export default async function Homepage() {
                     {/* NOTE A11Y : Ajout d'un ID pour lier le titre à la section */}
 
                 <h2 className="bj-main-title" id="fonctionnement-title">
-                      Comment fonctionne <span className="bj-main-title-highlight">Bibli'O Jouets ?</span>
+                      Comment fonctionne <span className="bj-main-title-highlight">Bibli&apos;O Jouets ?</span>
                     </h2>                    
 
                     <div className="functionalityCardsContainer">
@@ -166,7 +166,7 @@ export default async function Homepage() {
 
                  <section className="sub-choice-section" aria-labelledby="sub-choice-title">
                     <div className="sectionSub"> 
-            <h2 className="bj-main-title " id="plans-title">Nos formules <span className="bj-main-title-highlight">d'abonnement</span></h2>
+            <h2 className="bj-main-title " id="plans-title">Nos formules <span className="bj-main-title-highlight">d&apos;abonnement</span></h2>
 </div>
 
                     <div className="SubChoiceSection">

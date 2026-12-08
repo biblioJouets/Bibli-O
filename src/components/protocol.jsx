@@ -30,8 +30,8 @@ export default function Protocol() {
           />
         </div>
         <div className="Text">
-          <h3>Jouez l'Esprit Léger : Notre Engagement Hygiène & Sécurité</h3>
-          <p>L'hygiène est notre priorité absolue. Chaque jouet suit un processus strict en 4 étapes avant de vous être envoyé :</p>
+          <h3>Jouez l&apos;Esprit Léger : Notre Engagement Hygiène & Sécurité</h3>
+          <p>L&apos;hygiène est notre priorité absolue. Chaque jouet suit un processus strict en 4 étapes avant de vous être envoyé :</p>
           <ul>
             {listProtocole.map((item, index) => (
               <li key={index}>{item}</li>

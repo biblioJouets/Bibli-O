@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import styles from "@/styles/adminOrders.module.css";
 
 const STATUS_LABELS = {
@@ -1008,11 +1008,13 @@ export default function OrdersTabs({
     return "RENTAL";
   };
 
-  const [activeTab, setActiveTab] = useState(getInitialTab);
-
-  useEffect(() => {
-    setActiveTab(getInitialTab());
-  }, [typeParam, statusParam]);
+  const urlTab = getInitialTab();
+  const [activeTab, setActiveTab] = useState(urlTab);
+  const [trackedUrlTab, setTrackedUrlTab] = useState(urlTab);
+  if (urlTab !== trackedUrlTab) {
+    setTrackedUrlTab(urlTab);
+    setActiveTab(urlTab);
+  }
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);

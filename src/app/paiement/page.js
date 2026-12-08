@@ -21,6 +21,7 @@ export default function PaiementPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [promoStatus, setPromoStatus] = useState(promoCode ? "loading" : "idle");
   const [promoMessage, setPromoMessage] = useState("");
+  const [trackedPromo, setTrackedPromo] = useState(promoCode || "");
   const [giftCredit, setGiftCredit] = useState(0);
   const [postalDelivery, setPostalDelivery] = useState(false);
   const [acceptCgv, setAcceptCgv] = useState(false);
@@ -42,6 +43,12 @@ export default function PaiementPage() {
     zipCode: "",
     phone: ""
   });
+
+  if ((promoCode || "") !== trackedPromo) {
+    setTrackedPromo(promoCode || "");
+    setPromoStatus(promoCode ? "loading" : "idle");
+    setPromoMessage("");
+  }
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -76,15 +83,10 @@ export default function PaiementPage() {
   }, [session]);
 
   useEffect(() => {
-    if (!promoCode) {
-      setPromoStatus("idle");
-      return;
-    }
-    if (loading || !cart.items) return;
+    if (!promoCode || loading || !cart.items) return undefined;
 
     let cancelled = false;
     const verify = async () => {
-      setPromoStatus("loading");
       try {
         const res = await fetch("/api/verify-promo", {
           method: "POST",
@@ -161,6 +163,34 @@ export default function PaiementPage() {
   const creditToDeduct = Math.min(giftCreditAmount, rentTotalToday);
   const totalAfterCredit = totalToday - creditToDeduct;
 
+  const loadMondialRelayWidget = () => {
+    if (!window.$ || !window.$("#Zone_Widget").length) return;
+    window.$("#Zone_Widget").html("");
+    window.$("#Zone_Widget").MR_ParcelShopPicker({
+      Target: "#Zone_Widget",
+      Brand: process.env.NEXT_PUBLIC_MONDIAL_RELAY_BRAND_ID || "BDTEST13",
+      Country: "FR",
+      AllowedCountries: "FR,BE,LU,NL",
+      PostCode: "",
+      ColLivMod: "24R",
+      NbResults: "7",
+      Responsive: true,
+      ShowResultsOnMap: true,
+      OnParcelShopSelected: (data) => {
+        const rawCountry = data.Pays || (typeof data.ID === "string" && /^[A-Z]{2}-/.test(data.ID) ? data.ID.slice(0, 2) : "FR");
+        const country = String(rawCountry).toUpperCase();
+        setSelectedRelay({
+          id: data.ID,
+          name: data.Nom,
+          address: data.Adresse1,
+          zip: data.CP,
+          city: data.Ville,
+          country,
+        });
+      }
+    });
+  };
+
   useEffect(() => {
     const loadScripts = async () => {
       const injectScript = (src, id) => {
@@ -204,34 +234,6 @@ export default function PaiementPage() {
          loadMondialRelayWidget();
      }
   }, [deliveryMode]);
-
-  const loadMondialRelayWidget = () => {
-    if (!window.$ || !window.$("#Zone_Widget").length) return;
-    window.$("#Zone_Widget").html(""); 
-    window.$("#Zone_Widget").MR_ParcelShopPicker({
-      Target: "#Zone_Widget",
-      Brand: process.env.NEXT_PUBLIC_MONDIAL_RELAY_BRAND_ID || "BDTEST13", 
-      Country: "FR",
-      AllowedCountries: "FR,BE,LU,NL",
-      PostCode: "",
-      ColLivMod: "24R",
-      NbResults: "7",
-      Responsive: true,
-      ShowResultsOnMap: true, 
-      OnParcelShopSelected: (data) => {
-        const rawCountry = data.Pays || (typeof data.ID === "string" && /^[A-Z]{2}-/.test(data.ID) ? data.ID.slice(0, 2) : "FR");
-        const country = String(rawCountry).toUpperCase();
-        setSelectedRelay({
-          id: data.ID,
-          name: data.Nom,
-          address: data.Adresse1,
-          zip: data.CP,
-          city: data.Ville,
-          country,
-        });
-      }
-    });
-  };
 
   const handleOrder = async (e) => {
     e.preventDefault();
@@ -615,7 +617,7 @@ export default function PaiementPage() {
                   </strong>
                 </div>
                 <p className="text-xs text-[#2E1D21] opacity-70 italic mt-1 ml-6">
-                  * S'applique uniquement sur l'abonnement (location).
+                  * S&apos;applique uniquement sur l&apos;abonnement (location).
                 </p>
               </div>
             )}

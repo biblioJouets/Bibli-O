@@ -3,7 +3,7 @@
 
 import '@/styles/abonnements.css';
 import Image from 'next/image'
-import React, { useState, useRef } from 'react'; 
+import React, { useState } from 'react'; 
 import { useRouter } from 'next/navigation';
 import Feature from '@/components/FeaturesSection';
 import CommitmentCard from '@/components/CommitmentCard';
@@ -17,7 +17,6 @@ const DELIVERYIMAGE ="assets/icons/delivery.png";
 
 const FAQItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const contentRef = useRef(null);
 
  return (
     <div className={`abo-faq-item ${isOpen ? 'active' : ''}`}>
@@ -32,10 +31,9 @@ const FAQItem = ({ question, answer }) => {
       
       <div 
         className="abo-faq-answer-wrapper" 
-        ref={contentRef}
         style={{
           // Calcul JS précis + Isolation CSS = Zéro bug
-          maxHeight: isOpen ? `${contentRef.current?.scrollHeight}px` : "0px",
+          maxHeight: isOpen ? '800px' : '0px',
           opacity: isOpen ? 1 : 0
         }}
       >
@@ -72,17 +70,17 @@ return (
       {/* --- SECTION POURQUOI CHOISIR --- */}
       <section className="why-section">
         <div className="container">
-          <h2>Pourquoi choisir Bibli'O Jouets ?</h2>
+          <h2>Pourquoi choisir Bibli&apos;O Jouets ?</h2>
           <div className="benefits-grid">
             <div className="benefit-card">
               <div className="icon-circle icon-yellow">🧩</div>
-              <h3>L'éveil permanent</h3>
+              <h3>L&apos;éveil permanent</h3>
               <p>Des jouets adaptés à chaque étape de développement pour stimuler leur curiosité sans cesse.</p>
             </div>
             <div className="benefit-card">
               <div className="icon-circle icon-blue">💰</div>
               <h3>Budget maîtrisé</h3>
-              <p>Profitez de jouets de haute qualité (bois, éducatifs...) pour une fraction du prix d'achat.</p>
+              <p>Profitez de jouets de haute qualité (bois, éducatifs...) pour une fraction du prix d&apos;achat.</p>
             </div>
             <div className="benefit-card">
               <div className="icon-circle icon-green">🌍</div>
@@ -92,7 +90,7 @@ return (
             <div className="benefit-card">
               <div className="icon-circle icon-pink">📦</div>
               <h3>Adieu le bazar !</h3>
-              <p>Votre salon respire enfin. Quand ils ne jouent plus, hop, retour à l'envoyeur !</p>
+              <p>Votre salon respire enfin. Quand ils ne jouent plus, hop, retour à l&apos;envoyeur !</p>
             </div>
           </div>
         </div>
@@ -111,10 +109,10 @@ return (
              <div className="blob blob-1"></div>
              <div className="blob blob-2"></div>
 
-            <h2>Ils adorent Bibli'O Jouets</h2>
+            <h2>Ils adorent Bibli&apos;O Jouets</h2>
             <div className="testimonial-item">
               <div className="testimonial-bubble bubble-green">
-                "C'est génial, mon fils a toujours des nouveautés et mon salon n'est plus envahi ! Le service client est au top."
+                &quot;C&apos;est génial, mon fils a toujours des nouveautés et mon salon n&apos;est plus envahi ! Le service client est au top.&quot;
               </div>
               <div className="testimonial-user">
                 {/* REMPLACER IMAGE */}
@@ -132,7 +130,7 @@ return (
             </div>
             <div className="testimonial-item testimonial-right">
                <div className="testimonial-bubble bubble-yellow">
-                "Les jouets sont de super qualité, propres, et le concept de rotation est parfait pour l'éveil. Je recommande !"
+                &quot;Les jouets sont de super qualité, propres, et le concept de rotation est parfait pour l&apos;éveil. Je recommande !&quot;
               </div>
                <div className="testimonial-user">
                  {/* REMPLACER IMAGE */}

@@ -65,7 +65,7 @@ export default function DevisForm() {
               <input type="text" id="name" name="name" placeholder="Vos coordonnées" required disabled={status === 'loading'} />
             </div>
             <div className="bj-mar-form-group">
-              <label htmlFor="date">Date de l'événement</label>
+              <label htmlFor="date">Date de l&apos;événement</label>
               <input type="date" id="date" name="date" required disabled={status === 'loading'} />
             </div>
             <div className="bj-mar-form-group">
@@ -73,7 +73,7 @@ export default function DevisForm() {
               <input type="text" id="location" name="location" placeholder="Montpellier et alentours..." required disabled={status === 'loading'} />
             </div>
             <div className="bj-mar-form-group">
-              <label htmlFor="details">Détails du projet (Formule souhaitée, nombre d'enfants...)</label>
+              <label htmlFor="details">Détails du projet (Formule souhaitée, nombre d&apos;enfants...)</label>
               <textarea id="details" name="details" rows="4" placeholder="Dites-nous tout..." required disabled={status === 'loading'}></textarea>
             </div>
             

@@ -194,7 +194,7 @@ export default function HeaderBiblioJouets() {
             </>
           ) : (
             <>
-              <Link href="/inscription" onClick={closeBurger}>S'inscrire</Link>
+              <Link href="/inscription" onClick={closeBurger}>S&apos;inscrire</Link>
               <Link href="/connexion" onClick={closeBurger}>Se connecter</Link>
             </>
           )}

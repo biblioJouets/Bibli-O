@@ -65,7 +65,7 @@ export default function AboutPage() {
            
             <p>
               Tout a commencé dans un appartement trop petit et un coin de salon
-              envahi de jouets oubliés. En 2025, Laura et Lucas, parents d'un
+              envahi de jouets oubliés. En 2025, Laura et Lucas, parents d&apos;un
               enfant en bas âge, ont eu une idée&nbsp;: et si on créait une
               bibliothèque de jouets comme il en existe pour les livres&nbsp;?
             </p>

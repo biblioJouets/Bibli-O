@@ -45,7 +45,7 @@ const Error404Pages = () => {
         {/* On entoure le bouton avec Link pour une navigation instantanée */}
         <Link href="/" className={styles['home-button']}>
             <Home className={styles['home-icon']} size={24} />
-            <span>Retourner à l'accueil</span>
+            <span>Retourner à l&apos;accueil</span>
         </Link>
         
       </div>

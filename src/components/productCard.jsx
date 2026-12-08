@@ -96,7 +96,7 @@ export default function ProductCard({ product }) {
           </div>
           {product.biblioPrice ? (
   <div className="product-card-prices" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-    <span className="main-rental-info" style={{ fontWeight: 'bold', color: '#6ec1e4' }}>0€ <span style={{ fontSize: '0.8rem', fontWeight: 'normal', color: '#666' }}>avec l'abonnement.</span></span>
+    <span className="main-rental-info" style={{ fontWeight: 'bold', color: '#6ec1e4' }}>0€ <span style={{ fontSize: '0.8rem', fontWeight: 'normal', color: '#666' }}>avec l&apos;abonnement.</span></span>
     <span className="adoption-preview" style={{ fontSize: '0.8rem', color: '#88D4AB', fontWeight: '600' }}>
       Option achat : {product.biblioPrice}€ <span style={{ textDecoration: 'line-through', color: '#999', fontWeight: 'normal' }}>{product.price}€</span>
     </span>

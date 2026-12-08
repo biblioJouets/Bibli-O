@@ -76,7 +76,7 @@ export default function FeaturesSection() {
             </div>
             <h3 className="feature-card-title">Garantie casse & usure incluse</h3>
             <p className="feature-card-desc">
-              L'usure normale et les petits accidents du quotidien sont inclus dans votre formule. Zéro stress.
+              L&apos;usure normale et les petits accidents du quotidien sont inclus dans votre formule. Zéro stress.
             </p>
           </div>
           
@@ -120,7 +120,7 @@ export default function FeaturesSection() {
             </div>
             <h3 className="feature-card-title">Aucune caution demandée</h3>
             <p className="feature-card-desc">
-              Louez l'esprit léger sans dépôt de garantie ni frais cachés.
+              Louez l&apos;esprit léger sans dépôt de garantie ni frais cachés.
             </p>
           </div>
           

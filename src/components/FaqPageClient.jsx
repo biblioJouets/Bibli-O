@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Search, X } from 'lucide-react';
 import {
@@ -8,6 +8,18 @@ import {
   itemMatchesQuery,
 } from '@/lib/faq/faqContent';
 import '@/styles/faqPage.css';
+
+function subscribeHash() {
+  return () => {};
+}
+
+function readHash() {
+  return window.location.hash.replace('#', '');
+}
+
+function emptyHash() {
+  return '';
+}
 
 function InlineParts({ parts }) {
   return parts.map((part, index) => {
@@ -66,6 +78,16 @@ export default function FaqPageClient() {
   const [query, setQuery] = useState('');
   const [categoryId, setCategoryId] = useState('all');
   const [openIds, setOpenIds] = useState(() => new Set());
+  const hashId = useSyncExternalStore(subscribeHash, readHash, emptyHash);
+  const validHash = FAQ_CATEGORIES.some((category) =>
+    category.items.some((item) => item.id === hashId),
+  ) ? hashId : '';
+  const [appliedHash, setAppliedHash] = useState('');
+  if (validHash && validHash !== appliedHash) {
+    setAppliedHash(validHash);
+    setCategoryId('all');
+    setOpenIds(new Set([validHash]));
+  }
 
   const visibleCategories = useMemo(() => {
     return FAQ_CATEGORIES.map((category) => ({
@@ -86,20 +108,12 @@ export default function FaqPageClient() {
   const allVisibleOpen = visibleCount > 0 && visibleIds.every((id) => openIds.has(id));
 
   useEffect(() => {
-    const id = window.location.hash.replace('#', '');
-    if (!id) return;
-    const exists = FAQ_CATEGORIES.some((category) =>
-      category.items.some((item) => item.id === id),
-    );
-    if (!exists) return;
-
-    setCategoryId('all');
-    setOpenIds(new Set([id]));
+    if (!appliedHash) return undefined;
     const timer = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById(appliedHash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [appliedHash]);
 
   const toggleItem = (id) => {
     setOpenIds((current) => {

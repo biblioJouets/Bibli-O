@@ -29,7 +29,7 @@ function ContactPage() {
           <h5 className="contact-subtitle">UN PROJET ? UN JEU ? ON ÉCOUTE !</h5> 
           <h2 className="contact-title">Envoyez-nous un message, lancez la partie !</h2>
           <p>
-            Que vous ayez une question précise, besoin d'un devis sur mesure ou envie de partager une idée géniale, n'hésitez plus ! Laissez-nous un message, et notre équipe s'empressera de vous répondre plus vite qu'un jeu de construction.
+            Que vous ayez une question précise, besoin d&apos;un devis sur mesure ou envie de partager une idée géniale, n&apos;hésitez plus ! Laissez-nous un message, et notre équipe s&apos;empressera de vous répondre plus vite qu&apos;un jeu de construction.
           </p>
           {/* Téléphone - utilisation d'une balise <a> pour l'accessibilité */}
           <a href="tel:+33636258718" className="contactItem">

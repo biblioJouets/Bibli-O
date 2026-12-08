@@ -88,9 +88,9 @@ export default function MysteryBoxCard({ boxProduct }) {
             <h3 className="mbc-title">🐻 4 jouets Surprise, 24,90 € seulement !</h3>
 
             <p className="mbc-desc">
-              Offrez à votre enfant tout l'émerveillement d'une surprise, avec la garantie de notre expertise !
+              Offrez à votre enfant tout l&apos;émerveillement d&apos;une surprise, avec la garantie de notre expertise !
               Notre équipe compose pour vous une sélection unique de <strong>4 jouets parfaitement adaptés</strong> à
-              l'âge et au stade de développement de votre enfant. Laissez-nous vous surprendre !
+              l&apos;âge et au stade de développement de votre enfant. Laissez-nous vous surprendre !
             </p>
 
             <ul className="mbc-list">
@@ -146,19 +146,19 @@ export default function MysteryBoxCard({ boxProduct }) {
       </p>
 
       <label className="mbc-modal-label">
-        Âge de l'enfant
+        Âge de l&apos;enfant
       </label>
       <select
         className="mbc-modal-select"
         value={childAge}
         onChange={e => setChildAge(e.target.value)}
       >
-        <option value="">-- Sélectionnez l'âge --</option>
+        <option value="">-- Sélectionnez l&apos;âge --</option>
         {AGE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
 
       <label className="mbc-modal-label">
-        Sexe de l'enfant
+        Sexe de l&apos;enfant
       </label>
       <select
         className="mbc-modal-select mbc-modal-select-last"

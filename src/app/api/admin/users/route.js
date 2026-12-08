@@ -1,25 +1,53 @@
 // src/app/api/admin/users/route.js
 import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import prisma from '@/lib/core/database';
+import { parsePage } from '@/lib/core/pagination';
 
 export async function GET(req) {
   try {
-    // 1. Récupération des utilisateurs avec le modèle "users" (Pluriel dans Prisma)
-    const users = await prisma.users.findMany({
-      include: {
-        Orders: true, // "Orders" avec majuscule comme défini dans ton schema.prisma
-      },
-    });
+    const session = await getServerSession(authOptions);
+    if (!session || session.user.role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+    }
 
-    // 2. Supprime le champ password pour des raisons de sécurité
-    const safeUsers = users.map((user) => {
-      const { password, resetToken, resetTokenExpiry, ...safeUser } = user;
-      return safeUser;
-    });
+    const { searchParams } = new URL(req.url);
+    const { page, pageSize, skip, take } = parsePage(searchParams);
+    const q = searchParams.get('q')?.trim();
 
-    // 3. Renvoi des données au format JSON
-    return NextResponse.json(safeUsers, { status: 200 });
+    const where = q
+      ? {
+          OR: [
+            { email: { contains: q, mode: 'insensitive' } },
+            { firstName: { contains: q, mode: 'insensitive' } },
+            { lastName: { contains: q, mode: 'insensitive' } },
+          ],
+        }
+      : {};
 
+    const [users, total] = await Promise.all([
+      prisma.users.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          phone: true,
+          role: true,
+          stripeCustomerId: true,
+          createdAt: true,
+          _count: { select: { Orders: true } },
+        },
+      }),
+      prisma.users.count({ where }),
+    ]);
+
+    return NextResponse.json({ users, total, page, pageSize }, { status: 200 });
   } catch (error) {
     console.error("Erreur API /admin/users :", error);
     return NextResponse.json(

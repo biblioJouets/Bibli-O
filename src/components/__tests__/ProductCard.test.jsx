@@ -8,8 +8,17 @@ jest.mock('@/context/CartContext', () => ({
   useCart: jest.fn(),
 }));
 
-jest.mock('next/image', () => (props) => <img {...props} />);
-jest.mock('next/link', () => ({ children, href }) => <a href={href}>{children}</a>);
+jest.mock('next/image', () => {
+  function Image(props) { return <img alt="" {...props} />; }
+  return Image;
+});
+jest.mock('next/link', () => {
+  function Link({ children, href }) { return <a href={href}>{children}</a>; }
+  return Link;
+});
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn() }),
+}));
 
 describe('ProductCard Component', () => {
   const mockAddToCart = jest.fn();
@@ -44,10 +53,10 @@ describe('ProductCard Component', () => {
     expect(screen.queryByText('NOUVEAU')).toBeNull();
   });
 
-  it('Affiche "DÉJÀ LOUÉ" et désactive le bouton si stock = 0', () => {
+  it('Affiche "BIENTÔT DISPONIBLE" et désactive le bouton si stock = 0', () => {
     render(<ProductCard product={{ ...baseProduct, stock: 0 }} />);
 
-    expect(screen.getByText(/DÉJÀ LOUÉ/i)).toBeInTheDocument();
+    expect(screen.getByText(/BIENTÔT DISPONIBLE/i)).toBeInTheDocument();
     
     const button = screen.getByRole('button', { name: /Indisponible/i });
     expect(button).toBeDisabled();

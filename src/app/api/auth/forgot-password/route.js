@@ -31,13 +31,24 @@ export async function POST(req) {
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const resetUrl = `${baseUrl}/reset-password/${resetToken}`;
 
-    console.log("Lien de reset (DEV ONLY) : ", resetUrl);
+    if (process.env.NODE_ENV === "development") {
+      console.log("Lien de reset (DEV ONLY) : ", resetUrl);
+    }
 
     // 5. Envoyer l'email
     // TODO: Décommenter et implémenter ton envoi d'email réel ici
-    await sendResetEmail(user.email, resetUrl);
+    const sent = await sendResetEmail(user.email, resetUrl);
+    if (!sent?.success) {
+      console.error("[forgot-password] Brevo a refusé l'envoi:", sent?.error, sent?.details || "");
+      if (process.env.NODE_ENV === "development") {
+        return NextResponse.json({
+          message: "Brevo a refusé l'envoi. Le lien ci-dessous ne s'affiche qu'en développement.",
+          devResetUrl: resetUrl,
+        }, { status: 502 });
+      }
+    }
 
-    return NextResponse.json({ message: "Email envoyé." }, { status: 200 });
+    return NextResponse.json({ message: "Si cet email existe, un lien a été envoyé." }, { status: 200 });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ message: "Erreur serveur" }, { status: 500 });
