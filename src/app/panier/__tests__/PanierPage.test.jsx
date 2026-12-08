@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import PanierPage from '../page';
 import { useCart } from '@/context/CartContext';
 import { formatEstimatedDeliveryDate } from '@/lib/estimatedDelivery';
@@ -133,5 +133,75 @@ describe('Page Panier', () => {
 
     expect(screen.queryByText("OFFERTE")).not.toBeInTheDocument();
     expect(screen.queryByText(/Livraison estimée le/i)).not.toBeInTheDocument();
+  });
+
+  it("bloque le + et affiche Max quand le stock de l'article est 1", () => {
+    const updateQuantity = jest.fn();
+    mockCart(
+      [
+        {
+          id: 1,
+          quantity: 1,
+          intent: "RENTAL",
+          product: { id: 10, name: "Lego", price: 39.99, reference: "L1", stock: 1 },
+        },
+        {
+          id: 4,
+          quantity: 1,
+          intent: "PURCHASE",
+          product: { id: 13, name: "Livre", price: 80, biblioPrice: 40, reference: "B1", stock: 1 },
+        },
+      ],
+      { planName: "Box 1 Jouet", cartTotalDisplay: "20€", updateQuantity },
+    );
+
+    render(<PanierPage />);
+
+    const maxButtons = screen.getAllByRole("button", { name: "Quantité maximale atteinte" });
+    expect(maxButtons).toHaveLength(2);
+    maxButtons.forEach((button) => {
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute("aria-disabled", "true");
+      expect(button).toHaveTextContent("Max");
+      fireEvent.click(button);
+    });
+    expect(updateQuantity).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Augmenter la quantité" })).not.toBeInTheDocument();
+  });
+
+  it("incrémente jusqu'au stock disponible puis bloque le + avec Max", () => {
+    const updateQuantity = jest.fn();
+    const product = { id: 10, name: "Lego", price: 39.99, reference: "L1", stock: 3 };
+    const base = { planName: "Box 1 Jouet", cartTotalDisplay: "20€", updateQuantity };
+
+    mockCart(
+      [{ id: 1, quantity: 1, intent: "RENTAL", product }],
+      base,
+    );
+
+    const { rerender } = render(<PanierPage />);
+
+    const plusAtOne = screen.getByRole("button", { name: "Augmenter la quantité" });
+    expect(plusAtOne).toBeEnabled();
+    expect(plusAtOne).toHaveAttribute("aria-disabled", "false");
+    expect(screen.queryByText("Max")).not.toBeInTheDocument();
+    fireEvent.click(plusAtOne);
+    expect(updateQuantity).toHaveBeenCalledWith(1, 2);
+
+    mockCart([{ id: 1, quantity: 2, intent: "RENTAL", product }], base);
+    rerender(<PanierPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Augmenter la quantité" }));
+    expect(updateQuantity).toHaveBeenCalledWith(1, 3);
+
+    mockCart([{ id: 1, quantity: 3, intent: "RENTAL", product }], base);
+    rerender(<PanierPage />);
+
+    const maxButton = screen.getByRole("button", { name: "Quantité maximale atteinte" });
+    expect(maxButton).toBeDisabled();
+    expect(maxButton).toHaveAttribute("aria-disabled", "true");
+    expect(maxButton).toHaveTextContent("Max");
+    fireEvent.click(maxButton);
+    expect(updateQuantity).toHaveBeenCalledTimes(2);
   });
 });

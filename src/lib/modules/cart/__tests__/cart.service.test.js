@@ -80,6 +80,7 @@ describe('CartService - Gestion du Stock', () => {
       prisma.cartItem.findUnique.mockResolvedValue({
         id: 50,
         quantity: 1,
+        cart: { userId },
         product: { id: productId, stock: 5 },
       });
 
@@ -95,12 +96,28 @@ describe('CartService - Gestion du Stock', () => {
       prisma.cartItem.findUnique.mockResolvedValue({
         id: 50,
         quantity: 1,
+        cart: { userId },
         product: { id: productId, stock: 2 },
       });
 
       await expect(cartService.updateQuantity(userId, 50, 3))
         .rejects
         .toThrow("Impossible d'ajouter plus");
+
+      expect(prisma.cartItem.update).not.toHaveBeenCalled();
+    });
+
+    it("refuse de modifier l'article d'un autre utilisateur", async () => {
+      prisma.cartItem.findUnique.mockResolvedValue({
+        id: 50,
+        quantity: 1,
+        cart: { userId: 999 },
+        product: { id: productId, stock: 5 },
+      });
+
+      await expect(cartService.updateQuantity(userId, 50, 2))
+        .rejects
+        .toThrow("Article introuvable");
 
       expect(prisma.cartItem.update).not.toHaveBeenCalled();
     });

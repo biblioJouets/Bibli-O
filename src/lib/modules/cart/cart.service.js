@@ -98,10 +98,12 @@ export const cartService = {
   async updateQuantity(userId, itemId, quantity) {
     const item = await prisma.cartItem.findUnique({
         where: { id: parseInt(itemId) },
-        include: { product: true } // On a besoin du stock du produit lié
+        include: { product: true, cart: { select: { userId: true } } }
     });
 
-    if(!item) throw new Error("Article introuvable");
+    if(!item || Number(item.cart?.userId) !== Number(userId)) {
+      throw new Error("Article introuvable");
+    }
 
     if (!item.product || item.intent === 'GIFT_CARD') {
       throw new Error("La quantité d'une carte cadeau ne se modifie pas.");

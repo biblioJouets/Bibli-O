@@ -19,6 +19,64 @@ import { formatEstimatedDeliveryDate } from "@/lib/estimatedDelivery";
 import "@/styles/panier.css";
 import "@/styles/panier-gift.css";
 
+// Stock max connu sur l'article (produit.stock, ou équivalent déjà exposé).
+function getItemStockMax(item) {
+  const candidates = [
+    item?.product?.stock,
+    item?.product?.availableQuantity,
+    item?.product?.maxQuantity,
+    item?.stock,
+    item?.availableQuantity,
+    item?.maxQuantity,
+  ];
+  for (const value of candidates) {
+    if (value === undefined || value === null || value === "") continue;
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
+function CartQuantityStepper({ item, onChange }) {
+  const stockMax = getItemStockMax(item);
+  const atMax = stockMax !== null && item.quantity >= stockMax;
+
+  const increase = () => {
+    if (atMax) return;
+    onChange(item.id, item.quantity + 1);
+  };
+
+  return (
+    <div className="cart-item-qty-wrapper">
+      <button
+        type="button"
+        onClick={() => onChange(item.id, item.quantity - 1)}
+        className="cart-item-qty-btn"
+        aria-label="Diminuer la quantité"
+      >
+        <Minus size={14} color="#2E1D21" />
+      </button>
+      <span className="cart-item-qty-text">{item.quantity}</span>
+      <button
+        type="button"
+        onClick={increase}
+        className={`cart-item-qty-btn${atMax ? " cart-item-qty-btn--max" : ""}`}
+        disabled={atMax}
+        aria-disabled={atMax ? "true" : "false"}
+        aria-label={
+          atMax ? "Quantité maximale atteinte" : "Augmenter la quantité"
+        }
+      >
+        {atMax ? (
+          <span className="cart-item-qty-max">Max</span>
+        ) : (
+          <Plus size={14} color="#2E1D21" />
+        )}
+      </button>
+    </div>
+  );
+}
+
 // Montant en français : "104,98 €" (espace insécable avant €, insécable fine pour les milliers)
 function formatEuroFr(amount) {
   const negative = amount < 0;
@@ -519,27 +577,10 @@ export default function PanierPage() {
                       >
                         <Trash2 size={20} />
                       </button>
-                      <div className="cart-item-qty-wrapper">
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Minus size={14} color="#2E1D21" />
-                        </button>
-                        <span className="cart-item-qty-text">
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Plus size={14} color="#2E1D21" />
-                        </button>
-                      </div>
+                      <CartQuantityStepper
+                        item={item}
+                        onChange={updateQuantity}
+                      />
                     </div>
                   </div>
                 ))}
@@ -626,27 +667,10 @@ export default function PanierPage() {
                       >
                         <Trash2 size={20} />
                       </button>
-                      <div className="cart-item-qty-wrapper">
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Minus size={14} color="#2E1D21" />
-                        </button>
-                        <span className="cart-item-qty-text">
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Plus size={14} color="#2E1D21" />
-                        </button>
-                      </div>
+                      <CartQuantityStepper
+                        item={item}
+                        onChange={updateQuantity}
+                      />
                     </div>
                   </div>
                 ))}
