@@ -28,14 +28,14 @@ export default function FeaturesSection() {
             </p>
           </div>
           
-          {/* Carte 2 : Assurance Casse (Passée en Rose, icône brute blanche) */}
+          {/* Carte 2 : Garantie casse et usure */}
           <div className="organic-card card-rose">
             <div className="organic-blob blob-rose">
-              <img src={CARIMAGE} alt="Assurance Casse" className="feature-icon" />
+              <img src={CARIMAGE} alt="Garantie casse et usure" className="feature-icon" />
             </div>
-            <h3 className="feature-card-title">Assurance 'Petite Casse'</h3>
+            <h3 className="feature-card-title">Garantie casse & usure incluse</h3>
             <p className="feature-card-desc">
-              L'assurance couvre la plupart des petits accidents du quotidien. Zéro stress.
+              L'usure normale et les petits accidents du quotidien sont inclus dans votre formule. Zéro stress.
             </p>
           </div>
           

@@ -50,7 +50,7 @@ const FAQItem = ({ question, answer }) => {
 const SubscriptionPage = () => {
   const router = useRouter()
   const faqs = [
-    { q: "Et si un jouet est cassé...?", a: "Pas de panique ! L'usure normale est incluse. Pour la casse plus importante, l'assurance 'Petite Casse' couvre la plupart des petits accidents du quotidien." },
+    { q: "Et si un jouet est cassé...?", a: "Pas de panique ! L'usure normale et la casse sont directement incluses dans nos formules, sans assurance supplémentaire à payer. Si un jouet n'est plus du tout utilisable, pensez simplement à nous prévenir par mail à contact@bibliojouets.com afin de ne pas être facturé en supplément." },
     { q: "Comment sont nettoyés les jouets ?", a: "Nous prenons l'hygiène très au sérieux. Chaque jouet est minutieusement nettoyé et désinfecté et contrôlé avec des produits baby self avant d'être remis en circulation." },
     { q: "Quand un jouet a fait son temps ?", a: "Quand votre enfant ne joue plus avec, dans votre espace client vous sélectionnez le jouet que vous souhaitez renvoyer et vous choississez votre futur jouet" },
     { q: "Comment sont sélectionnés les jouets ?", a: "Notre équipe d'experts sélectionne des jouets éducatifs, durables et amusants, souvent inspirés des méthodes Montessori." },
