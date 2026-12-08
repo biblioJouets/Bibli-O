@@ -133,7 +133,7 @@ export default function HeaderBiblioJouets() {
                 Nos Abonnements
               </Link>
               <Link href="/mariage" className="dropdown-item" role="menuitem" onClick={closeBurger}>
-                Mariages & Événements
+                Événements sur devis
               </Link>
               <Link href="/nos-offres/carte-cadeau" className="dropdown-item" role="menuitem" onClick={closeBurger}>
                 Cartes Cadeaux
@@ -161,8 +161,11 @@ export default function HeaderBiblioJouets() {
               <Link href="/blogs" className="dropdown-item" role="menuitem" onClick={closeBurger}>
                 Le Mag&apos;
               </Link>
-              <Link href="/fonctionnement" className="dropdown-item" role="menuitem" onClick={closeBurger}>
-                Notre charte hygiène 
+              <Link href="/charte-hygiene" className="dropdown-item" role="menuitem" onClick={closeBurger}>
+                Notre charte d&apos;hygiène
+              </Link>
+              <Link href="/faq" className="dropdown-item" role="menuitem" onClick={closeBurger}>
+                FAQ
               </Link>
             </div>
           )}

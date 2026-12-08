@@ -4,6 +4,74 @@ import '@/styles/abonnements.css';
 import Image from 'next/image'
 import React, { useState } from 'react';
 
+const COMPARE_COLUMNS = [
+  { id: 'new', label: 'Achat neuf' },
+  { id: 'biblio', label: "Bibli'o Jouets", featured: true },
+  { id: 'second', label: 'Occasion classique' },
+];
+
+const COMPARE_ROWS = [
+  {
+    label: "Évolutif selon l'âge (0 à 10 ans)",
+    values: { new: false, biblio: true, second: false },
+  },
+  {
+    label: 'Échange ou arrêt sans engagement',
+    values: { new: false, biblio: true, second: false },
+  },
+  {
+    label: 'Désinfection vapeur & Baby Safe',
+    values: { new: false, biblio: true, second: false },
+  },
+  {
+    label: 'Aucune caution demandée',
+    values: { new: true, biblio: true, second: true },
+  },
+  {
+    label: 'Garantie casse & usure incluse',
+    values: { new: false, biblio: true, second: false },
+  },
+  {
+    label: 'Zéro encombrement à la maison',
+    values: { new: false, biblio: true, second: false },
+  },
+  {
+    label: 'Impact écologique & seconde vie',
+    values: { new: false, biblio: true, second: true },
+  },
+];
+
+function ComparePill({ yes }) {
+  return (
+    <span
+      className={`compare-pill ${yes ? 'compare-pill-yes' : 'compare-pill-no'}`}
+      role="img"
+      aria-label={yes ? 'Oui' : 'Non'}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        {yes ? (
+          <path
+            d="M5.5 12.5l4.2 4.2L18.5 8"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <path
+            d="M7.5 7.5l9 9M16.5 7.5l-9 9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.7"
+            strokeLinecap="round"
+          />
+        )}
+      </svg>
+    </span>
+  );
+}
+
 export default function FunctioningPage() {
   return (
     <div className="subscription-page">
@@ -58,27 +126,88 @@ export default function FunctioningPage() {
           <div className="steps-container">
             {/* Ligne pointillée décorative (visible sur desktop) */}
             <div className="steps-connector desktop-only"></div>
-            
+
             <div className="step-item">
               <div className="step-number-shape shape-blue">1. Je choisis mes jouets</div>
               <h3>Je crée ma box</h3>
-              <p>Parcourez notre catalogue en ligne et remplissez votre box avec vos coups de cœur.</p>
+              <p>Parcourez le catalogue en ligne et choisissez les jouets et articles de puériculture, de 0 à 10 ans, qui feront briller les yeux. Remplissez votre box : au panier, la formule correspondante s'applique automatiquement.</p>
             </div>
             <div className="step-item">
-              <div className="step-number-shape shape-yellow">2. Je m'abonne</div>
-              <h3>Je choisis ma formule</h3>
-              <p>Sélectionnez l'abonnement qui correspond à votre rythme et votre budget, sans engagement.</p>
-            </div>
-            <div className="step-item">
-              <div className="step-number-shape shape-green">3. On reçoit et on joue !</div>
+              <div className="step-number-shape shape-green">2. On reçoit et on joue !</div>
               <h3>Livraison rapide</h3>
-              <p>Recevez votre box à domicile ou en point relais. Place à la découverte et au jeu !</p>
+              <p>Votre box arrive à domicile ou en point relais. Place au jeu et à la découverte, en toute liberté et sans engagement.</p>
             </div>
             <div className="step-item">
-              <div className="step-number-shape shape-pink">4. Je fais évoluer</div>
-              <h3>Échangez ou gardez !</h3>
-              <p>Envie de nouveauté ? Échangez la box. Un gros coup de cœur ? Gardez-le ou achetez-le au prix Bibli'o Jouets !</p>
+              <div className="step-number-shape shape-pink">3. Je fais évoluer</div>
+              <h3>Échangez, gardez ou arrêtez !</h3>
+              <p>Au bout de 3 semaines, on vous propose la suite : échanger toute la commande ou seulement une partie, garder et adopter vos coups de cœur, ou arrêter quand vous le souhaitez.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- COMPARATIF --- */}
+      <section className="compare-section" aria-labelledby="compare-title">
+        <div className="container">
+          <h2 id="compare-title">Pourquoi choisir Bibli&apos;o Jouets ?</h2>
+          <p className="compare-lead">
+            Des jouets et articles de puériculture choisis pour grandir, à petit prix et sans encombrement.
+          </p>
+
+          <div className="compare-card">
+            <div
+              className="compare-table"
+              role="table"
+              aria-label="Comparaison entre Bibli'o Jouets, l'achat neuf et l'occasion classique"
+            >
+              <div className="compare-head" role="row">
+                <div className="compare-cell compare-corner" role="columnheader">
+                  Critère
+                </div>
+                {COMPARE_COLUMNS.map((column) => (
+                  <div
+                    key={column.id}
+                    role="columnheader"
+                    className={`compare-cell ${column.featured ? 'compare-col-brand compare-brand-head' : 'compare-col-label'}`}
+                  >
+                    {column.featured ? (
+                      <>
+                        <span className="compare-badge">Recommandé</span>
+                        <span className="compare-logo-frame">
+                          <Image
+                            src="/assets/logoBiblioJouets.png"
+                            alt=""
+                            width={1024}
+                            height={1024}
+                            className="compare-logo"
+                          />
+                        </span>
+                        <span className="compare-brand-name">{column.label}</span>
+                      </>
+                    ) : (
+                      column.label
+                    )}
+                  </div>
+                ))}
               </div>
+
+              {COMPARE_ROWS.map((row) => (
+                <div className="compare-row" role="row" key={row.label}>
+                  <div className="compare-cell compare-feature" role="rowheader">
+                    {row.label}
+                  </div>
+                  {COMPARE_COLUMNS.map((column) => (
+                    <div
+                      key={column.id}
+                      role="cell"
+                      className={`compare-cell ${column.featured ? 'compare-col-brand' : ''}`}
+                    >
+                      <ComparePill yes={row.values[column.id]} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -11,6 +11,7 @@ export default async function sitemap() {
     "/abonnements",
     "/bibliotheque",
     "/a-propos",
+    "/charte-hygiene",
     "/contact",
     "/faq",
     "/fonctionnement",

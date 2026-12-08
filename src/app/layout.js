@@ -7,6 +7,7 @@ import "@/styles/header.css";
 
 import CookieBanner from "@/components/CookieBanner";
 import ConditionalShell from "@/components/ConditionalShell";
+import PromoPopup from "@/components/PromoPopup";
 import SessionProviderClient from "@/components/SessionProviderClient";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -84,6 +85,7 @@ const session = await getServerSession(authOptions);
           <ConditionalShell>
             <main>{children}</main>
           </ConditionalShell>
+          <PromoPopup />
           <CookieBanner />
         </CartProvider>
       </SessionProviderClient>

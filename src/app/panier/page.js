@@ -15,8 +15,75 @@ import {
   Package,
 } from "lucide-react";
 import ButtonBlue from "@/components/ButtonBlue";
+import { formatEstimatedDeliveryDate } from "@/lib/estimatedDelivery";
 import "@/styles/panier.css";
 import "@/styles/panier-gift.css";
+
+// Stock max connu sur l'article (produit.stock, ou équivalent déjà exposé).
+function getItemStockMax(item) {
+  const candidates = [
+    item?.product?.stock,
+    item?.product?.availableQuantity,
+    item?.product?.maxQuantity,
+    item?.stock,
+    item?.availableQuantity,
+    item?.maxQuantity,
+  ];
+  for (const value of candidates) {
+    if (value === undefined || value === null || value === "") continue;
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
+function CartQuantityStepper({ item, onChange }) {
+  const stockMax = getItemStockMax(item);
+  const atMax = stockMax !== null && item.quantity >= stockMax;
+
+  const increase = () => {
+    if (atMax) return;
+    onChange(item.id, item.quantity + 1);
+  };
+
+  return (
+    <div className="cart-item-qty-wrapper">
+      <button
+        type="button"
+        onClick={() => onChange(item.id, item.quantity - 1)}
+        className="cart-item-qty-btn"
+        aria-label="Diminuer la quantité"
+      >
+        <Minus size={14} color="#2E1D21" />
+      </button>
+      <span className="cart-item-qty-text">{item.quantity}</span>
+      <button
+        type="button"
+        onClick={increase}
+        className={`cart-item-qty-btn${atMax ? " cart-item-qty-btn--max" : ""}`}
+        disabled={atMax}
+        aria-disabled={atMax ? "true" : "false"}
+        aria-label={
+          atMax ? "Quantité maximale atteinte" : "Augmenter la quantité"
+        }
+      >
+        {atMax ? (
+          <span className="cart-item-qty-max">Max</span>
+        ) : (
+          <Plus size={14} color="#2E1D21" />
+        )}
+      </button>
+    </div>
+  );
+}
+
+// Montant en français : "104,98 €" (espace insécable avant €, insécable fine pour les milliers)
+function formatEuroFr(amount) {
+  const negative = amount < 0;
+  const [euros, cents] = Math.abs(amount).toFixed(2).split(".");
+  const grouped = euros.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+  return `${negative ? "−" : ""}${grouped},${cents}\u00A0€`;
+}
 
 // Grille tarifaire pour affichage dans la modale downgrade
 const PRICING_MAP = {
@@ -231,6 +298,7 @@ export default function PanierPage() {
   );
   const giftAmount = giftItems.reduce((sum, item) => sum + (item.customAmount || 0), 0);
   const totalItemCount = rentalCount + purchaseCount + giftItems.length;
+  const estimatedDeliveryLabel = formatEstimatedDeliveryDate();
 
   const rentalTheoreticalValue = rentalItems.reduce(
     (total, item) => total + item.product.price * item.quantity,
@@ -252,6 +320,12 @@ export default function PanierPage() {
   // CORRECTION : On plafonne le crédit utilisable à la valeur de la location (abonnement)
   const creditToDeduct = Math.min(giftCreditAmount, subscriptionPriceValue);
   const totalAfterCredit = baseTotal - creditToDeduct;
+
+  // Contraste location : valeur d'achat des jouets loués, seulement si elle dépasse le forfait
+  const showRentalPurchaseValue =
+    Math.round(rentalTheoreticalValue * 100) >
+    Math.round(subscriptionPriceValue * 100);
+  const rentalPurchaseValueLabel = formatEuroFr(rentalTheoreticalValue);
 
   const handleRefillValidation = () => router.push("/livraison-echange");
 
@@ -503,27 +577,10 @@ export default function PanierPage() {
                       >
                         <Trash2 size={20} />
                       </button>
-                      <div className="cart-item-qty-wrapper">
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Minus size={14} color="#2E1D21" />
-                        </button>
-                        <span className="cart-item-qty-text">
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Plus size={14} color="#2E1D21" />
-                        </button>
-                      </div>
+                      <CartQuantityStepper
+                        item={item}
+                        onChange={updateQuantity}
+                      />
                     </div>
                   </div>
                 ))}
@@ -610,27 +667,10 @@ export default function PanierPage() {
                       >
                         <Trash2 size={20} />
                       </button>
-                      <div className="cart-item-qty-wrapper">
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Minus size={14} color="#2E1D21" />
-                        </button>
-                        <span className="cart-item-qty-text">
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1)
-                          }
-                          className="cart-item-qty-btn"
-                        >
-                          <Plus size={14} color="#2E1D21" />
-                        </button>
-                      </div>
+                      <CartQuantityStepper
+                        item={item}
+                        onChange={updateQuantity}
+                      />
                     </div>
                   </div>
                 ))}
@@ -663,6 +703,12 @@ export default function PanierPage() {
                   <span className="cart-plan-price-month">/mois</span>
                 </span>
               </div>
+              {showRentalPurchaseValue && (
+                <p className="cart-plan-retail">
+                  <span className="cart-plan-retail__label">Valeur d&apos;achat :</span>
+                  <del className="cart-plan-retail__amount">{rentalPurchaseValueLabel}</del>
+                </p>
+              )}
               {isBoxMystereCart && (
                 <p className="cart-plan-details">
                   Offre non renouvelable. Passage automatique au forfait 4
@@ -707,12 +753,17 @@ export default function PanierPage() {
           )}
 
           {!isGiftCart && (
-          <div className="cart-summary-row cart-summary-margin-bottom">
-            <span className="cart-summary-delivery-label">
-              <Truck size={18} color="#88D4AB" /> Livraison
-            </span>
-            <span className="cart-summary-delivery-value">OFFERTE</span>
-          </div>
+            <div className="cart-summary-delivery cart-summary-margin-bottom">
+              <div className="cart-summary-row">
+                <span className="cart-summary-delivery-label">
+                  <Truck size={18} color="#88D4AB" /> Livraison
+                </span>
+                <span className="cart-summary-delivery-value">OFFERTE</span>
+              </div>
+              <p className="cart-summary-delivery-estimate" suppressHydrationWarning>
+                Livraison estimée le {estimatedDeliveryLabel}
+              </p>
+            </div>
           )}
 
           {/* CORRECTION: On n'affiche le prix barré que si on déduit VRAIMENT du crédit */}

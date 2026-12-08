@@ -41,7 +41,7 @@ answer: "C'est un jeu d'enfant ! Vous sélectionnez d'abord les jouets qui feron
     {
       icon: <XCircle size={20} />,
       question: "Que se passe-t-il si un jouet est cassé ou perdu ?",
-      answer: "Un accident est vite arrivé quand on joue ! Nous savons que cela fait partie de la vie des enfants. En cas de petite casse ou de perte d'une pièce mineure, pas de panique, c'est couvert par l'assurance qui est compris dans le tarif de la location! Pour des dommages importants ou la perte totale d'un jouet, une participation financière pourra être demandée, mais nous favorisons toujours la réparation. L'idée est de jouer sans stress !"
+      answer: "Pas de panique ! L'usure normale et la casse du quotidien sont directement incluses dans nos formules, sans assurance supplémentaire à payer. Si un jouet n'est plus du tout utilisable (ou en cas de perte), pensez simplement à nous prévenir par mail à contact@bibliojouets.com afin de ne pas être facturé en supplément."
     },
     {
       icon: <ListChecks size={20} />,

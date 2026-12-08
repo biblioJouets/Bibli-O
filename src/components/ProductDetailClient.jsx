@@ -1,12 +1,126 @@
 // ProductDetailClient.jsx
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart, FileText, Ruler, Weight, Puzzle, Package, XCircle, Check, Star, Shapes } from 'lucide-react';
 import '@/styles/productDetail.css';
+
+function HowItWorksModal({ onClose }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    closeRef.current?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hasAttribute('disabled'));
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus();
+      }
+    };
+  }, []);
+
+  return createPortal(
+    <div
+      className="hiw-overlay"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        className="hiw-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hiw-title"
+      >
+        <div className="hiw-header">
+          <h2 id="hiw-title" className="hiw-title">
+            Comment ça marche chez Bibli&apos;o Jouets&nbsp;?
+          </h2>
+          <button
+            ref={closeRef}
+            type="button"
+            className="hiw-close"
+            onClick={onClose}
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+        </div>
+        <ol className="hiw-steps">
+          <li className="hiw-step">
+            <span className="hiw-step-index" aria-hidden="true">1</span>
+            <p>Vous choisissez les jeux que vous souhaitez.</p>
+          </li>
+          <li className="hiw-step">
+            <span className="hiw-step-index" aria-hidden="true">2</span>
+            <p>Vous recevez votre commande à domicile ou en point relais.</p>
+          </li>
+          <li className="hiw-step">
+            <span className="hiw-step-index" aria-hidden="true">3</span>
+            <div>
+              <p>
+                Au bout de 3 semaines, vous recevez un e-mail (ou vous gérez directement depuis votre espace client) pour choisir&nbsp;:
+              </p>
+              <ul className="hiw-choices">
+                <li>d&apos;échanger partiellement ou toute la commande,</li>
+                <li>de prolonger toute la commande,</li>
+                <li>d&apos;annuler (puisque c&apos;est sans engagement),</li>
+                <li>ou bien d&apos;acheter.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>,
+    document.body
+  );
+}
 
 export default function ProductDetailClient({ product }) {
   const images = product.images && product.images.length > 0 
@@ -14,6 +128,7 @@ export default function ProductDetailClient({ product }) {
     : ['/assets/toys/jouet1.jpg'];
     
   const [selectedImage, setSelectedImage] = useState(images[0]);
+  const [howItWorksOpen, setHowItWorksOpen] = useState(false);
   const { addToCart } = useCart();
 
   const isOutOfStock = product.stock <= 0;
@@ -160,7 +275,18 @@ export default function ProductDetailClient({ product }) {
                    Ce jouet est actuellement chez une autre famille 🏠
                 </span>
             ) : (
-                <>0€ <span className="price-period">avec votre abonnement au lieu de </span> {product.price}€</>
+                <>
+                  0€ <span className="price-period">avec votre abonnement au lieu de </span> {product.price}€
+                  <button
+                    type="button"
+                    className="how-it-works-link"
+                    onClick={() => setHowItWorksOpen(true)}
+                    aria-haspopup="dialog"
+                    aria-expanded={howItWorksOpen}
+                  >
+                    Comment ça marche ?
+                  </button>
+                </>
             )}
           </div>
 
@@ -269,6 +395,10 @@ export default function ProductDetailClient({ product }) {
             ))}
           </div>
         </section>
+      )}
+
+      {howItWorksOpen && (
+        <HowItWorksModal onClose={() => setHowItWorksOpen(false)} />
       )}
 
     </div>

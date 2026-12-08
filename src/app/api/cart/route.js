@@ -58,7 +58,20 @@ export async function PUT(request) {
 
     // 2. Extraction des données envoyées par le frontend
     const body = await request.json();
-    const { action, productId, intent } = body;
+    const { action, productId, intent, itemId, quantity } = body;
+
+    if (itemId != null && quantity != null && action !== "updateIntent") {
+      try {
+        await cartService.updateQuantity(userId, itemId, quantity);
+      } catch (error) {
+        return NextResponse.json(
+          { error: error.message || "Erreur lors de la mise à jour" },
+          { status: 400 },
+        );
+      }
+      const cart = await cartService.getCart(userId);
+      return NextResponse.json(cart);
+    }
 
     // 3. Traitement de l'action "updateIntent"
     if (action === 'updateIntent') {

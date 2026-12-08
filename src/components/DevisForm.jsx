@@ -54,7 +54,7 @@ export default function DevisForm() {
         <div className="bj-mar-contact-info">
            <span className="bj-mar-overline">Contactez-<span className="bj-main-title-highlight">nous</span></span>
            <h2 className="bj-mar-h2">Possibilité de faire un <span className="bj-main-title-highlight">devis sur mesure</span></h2>
-           <p className="bj-mar-text">Professionnels de l'événementiel ou futurs mariés, déléguez l'espace enfant en toute sérénité. Remplissez ce formulaire et obtenez une proposition rapide.</p>
+           <p className="bj-mar-text">Particuliers ou professionnels, pour un mariage, un anniversaire, un baptême, un séminaire ou tout autre événement : déléguez l&apos;espace enfant en toute sérénité. Remplissez ce formulaire et obtenez une proposition sur devis.</p>
         </div>
         <div className="bj-mar-contact-form-card bg-warm-1">
           <form className="bj-mar-form" onSubmit={handleSubmit}>

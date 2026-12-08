@@ -14,18 +14,25 @@
 
 /* --- Grille Responsive (Mobile-First) --- */
 .features-grid {
-  display: block; /* Une seule colonne par défaut sur mobile */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 32px;
+  align-items: stretch;
 }
 
 /* --- Cartes et éléments --- */
 .organic-card {
+  box-sizing: border-box;
   padding: 35px 25px;
   border-radius: 25px; /* Rayon strict de ta charte */
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 24px; /* Espace entre les cartes sur mobile */
+  margin: 0;
+  min-width: 0;
+  height: auto;
   box-shadow: 0 4px 10px rgba(46, 29, 33, 0.04);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -55,6 +62,11 @@
   width: 40px;
   height: 40px;
   object-fit: contain;
+}
+
+.feature-icon-svg {
+  display: block;
+  color: #ffffff;
 }
 
 /* Forcer le blanc pur sur les PNG (sauf pour l'assurance qui l'est déjà) */
@@ -99,19 +111,14 @@
 /* Tablettes (2 colonnes) */
 @media (min-width: 640px) {
   .features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-  .organic-card {
-    margin-bottom: 0; /* On retire le margin-bottom du mode vertical */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Écrans PC / Desktop (4 colonnes alignées) */
+/* Écrans PC / Desktop : 2 lignes de 3 cartes */
 @media (min-width: 1024px) {
   .features-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .features-title {
     font-size: 36px;
