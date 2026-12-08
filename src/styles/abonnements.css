@@ -470,37 +470,93 @@ padding-bottom: 0;
   .subscription-page h1 { font-size: 2.2rem; }
   .subscription-page h2 { font-size: 1.75rem !important; }
 
-  /* HERO */
-  .hero-section { padding-top: 120px; padding-bottom: 0; }
+  /* HERO — le texte ne doit pas déborder ni se faire rogner sur petit écran */
+  .hero-section {
+    padding-top: 120px;
+    padding-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+  }
   .hero-content { 
-    flex-direction: column-reverse; /* Image au dessus, texte en dessous (ou l'inverse selon préférence) */
-    text-align: center; 
+    flex-direction: column-reverse; /* Image au dessus, texte en dessous */
+    align-items: stretch;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
   }
   
   .hero-text { 
-    padding-right: 0; 
+    padding-right: 0;
+    padding-left: 0;
     margin-top: 40px; 
     z-index: 5; /* Texte bien au dessus des formes */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+
+  .hero-text h1,
+  .hero-text .subtitle {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  .shape-white {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 16px;
+    overflow-wrap: break-word;
   }
   
   .hero-image { 
-    margin-right: 0; 
+    margin-right: 0;
+    margin-left: 0;
     text-align: center;
     margin-bottom: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-self: center;
+    box-sizing: border-box;
   }
   
   .hero-image img {
-    max-width: 80%; /* Image un peu plus petite sur tablette */
+    display: block;
+    width: 100%;
+    max-width: min(100%, 420px);
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
     transform: rotate(0deg); /* On enlève la rotation pour gagner de la place */
   }
 
   .hero-benefits-list { 
-    justify-content: center; 
+    justify-content: center;
+    align-items: center;
     display: flex; 
     flex-wrap: wrap; 
-    gap: 15px;
+    gap: 12px 15px;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    text-align: center;
   }
-  .hero-benefits-list span { margin-right: 0; }
+  .hero-benefits-list span {
+    margin-right: 0;
+    max-width: 100%;
+  }
 
   /* POURQUOI CHOISIR */
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
@@ -539,7 +595,7 @@ padding-bottom: 0;
 /* --- MOBILE (< 768px) --- */
 @media (max-width: 768px) {
  
-  .wave-container svg { height: 40px; } /* Vague plus petite */
+  .wave-container svg { height: 40px; width: 100%; } /* Vague plus petite, sans débordement */
 
   .how-it-works-section { padding: 48px 20px 40px; }
 
@@ -566,10 +622,21 @@ padding-bottom: 0;
 
 @media (max-width: 480px) {
   .shape-white {
-    font-size: 1.8rem;
+    font-size: 1.55rem;
+    padding: 6px 12px;
+    max-width: 100%;
   }
-  .subscription-page h1 { font-size: 1.8rem; } 
-  .hero-text .subtitle { font-size: 1rem; }
+  .subscription-page h1 { font-size: 1.8rem; }
+  .hero-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero-text .subtitle {
+    font-size: 1rem;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
   
   /* HERO */
   .hero-image img { max-width: 100%; }
