@@ -164,6 +164,9 @@ export default function HeaderBiblioJouets() {
               <Link href="/charte-hygiene" className="dropdown-item" role="menuitem" onClick={closeBurger}>
                 Notre charte d&apos;hygiène
               </Link>
+              <Link href="/faq" className="dropdown-item" role="menuitem" onClick={closeBurger}>
+                FAQ
+              </Link>
             </div>
           )}
         </div>
